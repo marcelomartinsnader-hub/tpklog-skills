@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-29 (reel @igao.ia DekOoMJt1dq, "5 plugins para o Claude Code")
+- `tpklog-kit-ia`: nova seção com veredito dos 5. Strix (teste de invasão por IA) entra como piloto prioritário, focado no risco de SaaS multiempresa: empresa A ver dados da empresa B; só no emulador ou projeto de teste, nunca produção, e com testes fixos das regras do Firestore. agent-skills só para copiar ideias; Context7 e grafo do código já cobertos; 21st.dev descartado (React, o TPKLOG é JS puro).
+
 ## 2026-11-29 (modo de pensar do Pedroca)
 - `tpklog-roteirizador-ia`: nova seção "Modo de pensar do Pedroca": entender a intenção (supor e dizer "Entendi assim"), conferir sobra e estouro, propor a saída com a conta, 2 a 3 alternativas diferentes de verdade com uma recomendada, lembrar a conversa, entender lugar citado, "não gostei" traz opções novas, custo por rota explicado; tela por rota/cidade com peso, valor e frete e caixa para mandar cidades a um carro; falhas reais da v3774 e caso Sebastião/Ervália/Divinésia como testes obrigatórios. Rendimento histórico por motorista/carro/dupla em cada rota (margem, entregas por dia, devoluções, ocorrências) para sugerir quem vai para onde; cubagem do produto como campo previsto (com cubagem confere kg e m³; sem ela, só aviso). Arquitetura: o código calcula, a IA só interpreta; modelo pequeno na nuvem (Claude Haiku), sem IA local (Ollama).
 
