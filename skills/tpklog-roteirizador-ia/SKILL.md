@@ -152,6 +152,9 @@ A cada pedido, antes de responder:
 7. **"Não gostei" / "outras opções":** trazer alternativas novas, nunca as já mostradas. Se acabarem, dizer e perguntar o que mudar (região, peso, carro).
 8. **Custo e frete por rota:** cada opção mostra custo e frete a receber calculados para aquela rota (km do Maps, pernoite, ajudante, tabela do cliente). Custo igual em rotas diferentes é suspeito: o Pedroca explica de onde veio (ex.: diária fixa do agregado) ou o teste falha.
 
+9. **Quem rende melhor onde:** o código mede, por motorista, carro e dupla em cada rota/região, o histórico de margem, entregas por dia, devoluções e ocorrências (com nº de viagens, para não tirar conclusão de 1 ou 2 viagens). O Pedroca usa isso para sugerir quem vai para onde e diz o motivo ("Sebastião em Ervália: 14 entregas/dia e 1% de devolução nas últimas 20 viagens; o Roberto lá faz 9"). A meta do dono é o sistema ser **melhor que o operador**: enxergar alternativas que ele não veria. O operador continua decidindo.
+10. **Cubagem:** produto volumoso enche o baú antes do peso, então carro pequeno não serve mesmo com kg sobrando. Campo previsto no cadastro do produto (m³ por unidade/volume, ou marca "volumoso"), que o dono vai preencher em breve; o carro precisa ter capacidade em m³ no PERFIL. Com cubagem: o código confere kg **e** m³ e avisa o que estourar primeiro. Sem cubagem: confere só kg, não inventa volume e, se a NF tiver produto marcado como volumoso ou de categoria que costuma ser grande, avisa "sem cubagem cadastrada para X, confira o espaço" em vez de bloquear. Mostrar na conferência de alinhamento quais produtos ainda estão sem cubagem.
+
 **Na tela:** por rota e por cidade, à vista: peso, valor da carga e frete a receber. Clicar numa rota (ex.: Ubá) abre as cidades, com caixa para marcar e mandar para um carro. O que não for marcado continua em "a roteirizar".
 
 **Falhas reais que os testes precisam pegar (v3774, 29/11):** conversa exata:
@@ -160,7 +163,7 @@ A cada pedido, antes de responder:
 3. "não gostei destas alternativas, quero o sebastião para os lados de visconde do rio branco" → repetiu as mesmas 3 opções.
 E o custo saiu R$ 600 nas três rotas, que são diferentes.
 
-Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região respeitada, opções novas após "não gostei", sem opção repetida, custo explicado); caso Sebastião/Ervália/Divinésia (1.900 kg × 1.500 kg → sugere tirar Divinésia 400 kg e juntar com outra cidade num carro de 650 kg); toda opção dentro da capacidade; nenhuma NF some.
+Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região respeitada, opções novas após "não gostei", sem opção repetida, custo explicado); caso Sebastião/Ervália/Divinésia (1.900 kg × 1.500 kg → sugere tirar Divinésia 400 kg e juntar com outra cidade num carro de 650 kg); carga volumosa com kg sobrando não vai para carro pequeno quando a cubagem existe, e gera aviso (não bloqueio) quando falta; sugestão de motorista por rota cita o histórico e o nº de viagens; toda opção dentro da capacidade; nenhuma NF some.
 
 ## Fases
 
