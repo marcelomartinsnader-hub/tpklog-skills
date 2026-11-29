@@ -45,7 +45,8 @@ Interface: painel de conversa ao lado do rascunho dos carros (chat + quadro, com
 
 - Objetivo: otimizar os carros (menos carros, bem cheios, dentro da jornada). A IA auxilia; o operador decide.
 - **Mesmo dia:** utilitários (Fiorino, Partner, Montana, Saveiro, Kangoo, Doblo etc.) e todo carro com rota em Juiz de Fora saem e terminam no mesmo dia. Tempo da rota = direção pelo Google Maps + tempo de parada por loja, dentro da jornada.
-- **Pernoite:** no interior, vans e caminhões (Van, HR, 3/4, Truck) podem ter rota de mais de um dia; o montador divide em dias, cada um dentro da jornada, e mostra o ponto de pernoite.
+- **Sem pernoite por padrão:** utilitários (até 650 kg) e **todo carro de Juiz de Fora, de qualquer tamanho** (o motorista dorme em casa) nascem SEM pernoite no roteiro. O montador nunca planeja pernoite para eles. Exceção é possível, mas rara: só o operador marca "pernoite" na rota, à mão. Utilitário tem também **preferência por raio de até 100 km da base** (regra leve); fora do raio, o segundo cérebro avisa e pede confirmação. O raio-X achou 11 rotas de utilitário com pernoite desde 01/08: a conferência lista para o dono ver se foi erro de operador.
+- **Pernoite:** no interior, vans e caminhões (Van, HR, 3/4, Truck) podem ter rota de mais de um dia e são a **preferência** para as rotas longas que exigem pernoite (o montador oferece essas rotas primeiro a eles); o montador divide em dias, cada um dentro da jornada, e mostra o ponto de pernoite.
 - **Números reais do app em vez de estimativa:** média de entregas por dia em cada cidade (limite de lojas por carro/cidade/dia), carros que mais pernoitam (base para decidir pernoite e qual carro mandar) e rendimento de ajudante × motorista (sugere a dupla; operador troca se quiser).
 - Jornada (horário de saída, horas por dia, máximo de noites) vem do app se existir; senão é parâmetro configurado pelo dono.
 
@@ -84,7 +85,7 @@ Cada diretriz vira um item com `tipo` fixo. Tipos mínimos:
 
 - Nomes falados são casados com os cadastros reais (lista de motoristas, fornecedores, rotas e regiões enviada no prompt). Sem casamento seguro → `pergunta`.
 - "Loja" = endereço de entrega; várias NFs do mesmo cliente contam 1.
-- Usar saída estruturada da API do Claude (`output_config.format` com JSON Schema, ou ferramenta com `strict: true`) e validar de novo no servidor. Modelo padrão `claude-opus-5-5`; tratar `stop_reason: "refusal"` e ligar fallback do lado do servidor.
+- Usar saída estruturada da API do Claude (`output_config.format` com JSON Schema, ou ferramenta com `strict: true`) e validar de novo no servidor. Modelo padrão pequeno na nuvem (`claude-haiku-5-5`), porque a IA só interpreta e o código calcula (ver "Modo de pensar do Pedroca"); subir de modelo só se os testes de interpretação falharem; tratar `stop_reason: "refusal"` e ligar fallback do lado do servidor.
 
 ## Montador determinístico (ordem dos passos)
 
@@ -117,11 +118,52 @@ Testes obrigatórios: casos com os 5 exemplos acima; loja não dividida; nunca p
 
 ## Tentativas antigas (começar do zero)
 
-O app tem duas tentativas que ignoram tipo de carro, tipo de carga e região do carro: "Roteirização estilo planilha" (Simular roteirização automática, Preferências aprendidas, mapa, até 10% acima da capacidade) e "Roteirizar automático — carros disponíveis hoje". O dono decidiu **não aproveitar** e tirar as duas do app.
+O app tem duas tentativas: "Roteirização estilo planilha" (Simular roteirização automática, Preferências aprendidas, mapa, até 10% acima da capacidade; ignora tipo de carga/região e lê kg do nome do modelo) e "Roteirizar automático — carros disponíveis hoje" (no quadro; já respeitava tipo de carga, categoria, região, fornecedor e corredor, segundo o raio-X de 28/11). O dono decidiu **não aproveitar** e tirar as duas do app.
 - Antes de remover: listar arquivos, funções, coleções do Firestore, menus/botões e dependências de cada uma, e o que vai embora.
 - Proposta (decisão do dono): remover só telas e lógica; **manter os dados de cadastro** (PERFIL do carro, capacidade, vínculo carro-motorista). Preferências aprendidas antigas: apagar ou arquivar, conforme o dono decidir.
 - Remoção vai pelo canal de teste; produção só com ok do dono.
-- Não reaproveitar código delas no roteirizador novo.
+- Não reaproveitar a lógica de SUGESTÃO delas. Peças de uso geral que moram perto e outras telas usam ficam (renomeadas se preciso): régua do tipo de carga pela NF/produto, régua de região/categoria, geocodificação e ordem de paradas do Maps, vehicleCapacityKg.
+- Rota fixa por cliente: ideia dos concorrentes, mas o TPKLOG ainda não tem; fica para depois.
+
+## Vocação do carro (frota terceirizada, muda muito)
+
+Não há rota fixa, mas há carros **destinados ao mesmo tipo de trabalho**. Ex.: Emerson (GKR-5015) carrega preferencialmente Danone em mercados de JF; as lojas mudam porque o fornecedor não tem constância. Modelar em duas camadas do PERFIL:
+- **Permitido (regra dura):** categorias (`perfilCategorias`: só `mercado_jf` → não viaja e não faz varejo JF), tipo de carga, fornecedores permitidos. O montador nunca viola.
+- **Preferência (regra leve):** fornecedor preferencial (ex.: Danone), que o montador atende primeiro com esse carro e só usa para outro fornecedor quando sobrar espaço. O segundo cérebro avisa quando quebra a preferência ("Danone veio pouco hoje; completo o Emerson com mercados da Vigor?").
+- **Regiões preferenciais em ordem, com plano B** (regra leve): ex.: Sebastião (RVB-7I28) → 1º região de Ervália; se lá não tiver carga, tiver pouco peso, ou houver prioridade em outro lugar → 2º Barbacena. O montador tenta a 1ª, cai para a 2ª pelos gatilhos (sem carga, peso abaixo do mínimo configurado, prioridade) e o segundo cérebro diz o motivo ("Ervália tem só 180 kg hoje; mando o Sebastião para Barbacena?").
+- As vocações também podem nascer do histórico (onde cada carro mais rodou) como sugestão para o operador aprovar.
+- **Meta do dono: sair do muito flexível para mais constância.** Indicador semanal de constância: % dos dias em que cada carro rodou na sua vocação (região/fornecedor 1ª opção, 2ª opção, fora). O segundo cérebro aponta quem está fugindo da vocação e sugere ajustar a vocação ou a montagem. Constância cresce aos poucos; nada vira fixo sem o dono aprovar.
+- **Sai hoje ou segura?** Volume nem sempre basta para manter a rota no dia. Por região: mínimo para sair (peso e/ou nº de lojas) e máximo de dias que uma NF pode esperar. O segundo cérebro mostra o que está pendente, há quantos dias, e quanto costuma chegar para lá (histórico), e sugere: sair hoje, segurar até o dia X, ou juntar com a região vizinha do mesmo corredor. NF perto do limite de espera fura a regra e sai. O operador decide.
+- Nunca deduzir lojas fixas desse carro. A vocação é tipo de trabalho, não endereço.
+
+## Modo de pensar do Pedroca (assistente de voz, dono 29/11)
+
+O Pedroca pensa além do pedido, como um roteirizador experiente. Vale para toda versão.
+
+**Quem faz o quê:** o código calcula peso, folga, capacidade, margem, custo e frete (não erra conta, é testável). A IA só entende a frase ("para os lados de Ervália" → região Ervália; "tira Divinésia" → remover a cidade do carro em montagem) e redige a resposta com os números que o código devolveu. A IA nunca inventa número. Modelo: um pequeno na nuvem (Claude Haiku, `claude-haiku-5-5`), centavos por dia de roteirização. IA local (Ollama) **não**: exige máquina ligada com placa de vídeo, pensa pior em português e em conta de carga, e traz manutenção de volta.
+
+A cada pedido, antes de responder:
+1. **Entender a intenção:** motorista, carro, região/cidade/corredor, peso, data. Faltou algo → supor o mais provável e dizer "Entendi assim: …" (corrigível com um toque). Só pergunta quando a suposição for arriscada.
+2. **Conferir o resultado:** passou da capacidade? Sobrou folga? Ficou NF da região sem carro? Tem NF parada há muitos dias?
+3. **Propor a saída sozinho, com a conta.** Ex.: "Para a região de Ervália dá 1.900 kg e o Sebastião leva 1.500. Sugiro tirar Divinésia (400 kg). Ela fica em 'a roteirizar' e junta com os 250 kg de [cidade] num carro de 650 kg. Quer assim?"
+4. **2 a 3 alternativas diferentes de verdade** (por região, por margem, por NFs mais paradas), dizendo qual recomenda e por quê. Duas opções não podem ter rota quase igual (ex.: mesmas cidades em ordem diferente): o código compara as cidades de cada opção e descarta a repetida.
+5. **Lembrar a conversa:** motorista, carro, região e opções já mostradas ficam guardados até o operador trocar de assunto. "Tira Divinésia", "e se juntar com…", "e para os lados de X?" continuam o carro em montagem.
+6. **Lugar citado:** "para os lados de X", "perto de X", "rota de X" → montar com NFs dessa cidade, da região e do corredor dela. Se não houver NF lá, dizer claramente ("Visconde do Rio Branco não tem NF hoje") e mostrar o que há de mais perto, com distância e peso.
+7. **"Não gostei" / "outras opções":** trazer alternativas novas, nunca as já mostradas. Se acabarem, dizer e perguntar o que mudar (região, peso, carro).
+8. **Custo e frete por rota:** cada opção mostra custo e frete a receber calculados para aquela rota (km do Maps, pernoite, ajudante, tabela do cliente). Custo igual em rotas diferentes é suspeito: o Pedroca explica de onde veio (ex.: diária fixa do agregado) ou o teste falha.
+
+9. **Quem rende melhor onde:** o código mede, por motorista, carro e dupla em cada rota/região, o histórico de margem, entregas por dia, devoluções e ocorrências (com nº de viagens, para não tirar conclusão de 1 ou 2 viagens). O Pedroca usa isso para sugerir quem vai para onde e diz o motivo ("Sebastião em Ervália: 14 entregas/dia e 1% de devolução nas últimas 20 viagens; o Roberto lá faz 9"). A meta do dono é o sistema ser **melhor que o operador**: enxergar alternativas que ele não veria. O operador continua decidindo.
+10. **Cubagem:** produto volumoso enche o baú antes do peso, então carro pequeno não serve mesmo com kg sobrando. Campo previsto no cadastro do produto (m³ por unidade/volume, ou marca "volumoso"), que o dono vai preencher em breve; o carro precisa ter capacidade em m³ no PERFIL. Com cubagem: o código confere kg **e** m³ e avisa o que estourar primeiro. Sem cubagem: confere só kg, não inventa volume e, se a NF tiver produto marcado como volumoso ou de categoria que costuma ser grande, avisa "sem cubagem cadastrada para X, confira o espaço" em vez de bloquear. Mostrar na conferência de alinhamento quais produtos ainda estão sem cubagem.
+
+**Na tela:** por rota e por cidade, à vista: peso, valor da carga e frete a receber. Clicar numa rota (ex.: Ubá) abre as cidades, com caixa para marcar e mandar para um carro. O que não for marcado continua em "a roteirizar".
+
+**Falhas reais que os testes precisam pegar (v3774, 29/11):** conversa exata:
+1. "bora montar rota para o sebastião" → 3 opções (Leopoldina, SJ Nepomuceno, SJ Nepomuceno de novo): a 2ª e a 3ª eram quase iguais.
+2. "para os lados de ervalia não tem nada?" → "não achei motorista nem carro": esqueceu o Sebastião e ignorou a região.
+3. "não gostei destas alternativas, quero o sebastião para os lados de visconde do rio branco" → repetiu as mesmas 3 opções.
+E o custo saiu R$ 600 nas três rotas, que são diferentes.
+
+Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região respeitada, opções novas após "não gostei", sem opção repetida, custo explicado); caso Sebastião/Ervália/Divinésia (1.900 kg × 1.500 kg → sugere tirar Divinésia 400 kg e juntar com outra cidade num carro de 650 kg); carga volumosa com kg sobrando não vai para carro pequeno quando a cubagem existe, e gera aviso (não bloqueio) quando falta; sugestão de motorista por rota cita o histórico e o nº de viagens; toda opção dentro da capacidade; nenhuma NF some.
 
 ## Fases
 
