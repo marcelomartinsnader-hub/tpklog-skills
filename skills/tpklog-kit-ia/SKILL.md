@@ -1,6 +1,6 @@
 ---
 name: tpklog-kit-ia
-description: Avaliar com segurança e, com aprovação, adotar no desenvolvimento do TPKLOG ferramentas de IA em alta no GitHub (superpowers, impeccable, mattpocock/skills, claude-mem). Use quando pedirem para melhorar o método de trabalho do Claude Code no TPKLOG, revisar o visual das telas ou instalar skills/plugins de terceiros.
+description: Avaliar com segurança e, com aprovação, adotar no desenvolvimento do TPKLOG ferramentas de IA em alta no GitHub (superpowers, impeccable, mattpocock/skills, claude-mem, Strix, agent-skills). Use quando pedirem para melhorar o método de trabalho do Claude Code no TPKLOG, revisar o visual das telas ou instalar skills/plugins de terceiros.
 ---
 
 # Kit de IA para desenvolver o TPKLOG: avaliar, pilotar e adotar
@@ -81,7 +81,34 @@ O toolkit `soumatheusgomes/vibe-coding-toolkit` usa, além do `superpowers` (já
 
 O método de trabalho do toolkit (instruções, revisão multiagente, ondas, memória, segurança) está na skill `tpklog-harness-ia` e **não depende** de instalar nenhuma destas.
 
-## Descartados do reel (não avaliar sem pedido do usuário)
+## Reel @igao.ia DekOoMJt1dq (2026-11-29): "5 plugins para o Claude Code"
+
+Olhar de SaaS: o TPKLOG é multiempresa e o dono quer vendê-lo a outras transportadoras. Antes de ter um segundo cliente, o risco número 1 é **uma empresa ver dados de outra** (NFs, clientes, valores de frete, financeiro). Por isso o Strix é o item que mais vale deste reel.
+
+| Ferramenta | O que é | Veredito para o TPKLOG |
+|---|---|---|
+| Strix (`usestrix/strix`, pacote `strix-agent`) | Agentes de IA que fazem teste de invasão no app rodando, como um hacker, e entregam provas | **Pilotar primeiro.** Ver roteiro abaixo |
+| Agent Skills (`addyosmani/agent-skills`, 24 skills, MIT) | Skills de engenharia (planejar, testar, revisar, segurança, performance) | **Só copiar ideias.** Sobrepõe `superpowers` e `tpklog-harness-ia`. Ler só as de segurança e revisão e trazer para as nossas skills o que faltar |
+| Context7 | Documentação atual das bibliotecas | Já listado acima. Sem mudança |
+| "Graphite" (o reel descreve um grafo do código) | Grafo de arquivos e funções | É o mesmo papel do Graphify, já listado. Não confundir com o Graphite de PRs empilhados. Sem mudança |
+| 21st.dev MCP | Biblioteca de componentes React prontos | **Descartar.** O TPKLOG é JS puro sem build; o padrão visual já está na `tpklog-ui-visual` |
+
+### Roteiro do Strix (Fases 1 a 4 acima valem; isto é o específico)
+
+1. **Nunca contra produção.** Só contra o app local com Firebase Emulator (Firestore, Auth, Functions) ou um projeto Firebase de teste separado, com dados falsos. Confirme o alvo com o dono antes de rodar.
+2. **Dados saem da máquina:** o Strix usa um modelo de IA por API e lê o código. Antes de rodar, confira o que ele envia e tire do alcance `.env`, chaves de serviço do Firebase, certificado A1 e tokens. Custo do modelo: estimar e pedir ok.
+3. Roda em Docker. Leia o README e o que ele executa antes (regra 2 da skill).
+4. **Prepare o cenário multiempresa:** duas empresas de teste (A e B), cada uma com usuário admin, operador e motorista. O foco do teste:
+   - usuário da empresa A lê, altera ou apaga documento da empresa B (Firestore direto pelo SDK, sem passar pela tela);
+   - troca do id da empresa na URL, no localStorage ou na chamada de Function;
+   - motorista vendo carga, NF ou valor de outro motorista ou de outra empresa;
+   - regras do Firestore (`firestore.rules`) e Storage (canhotos, fotos) checadas por empresa e por papel;
+   - Functions e webhooks (WhatsApp, SEFAZ) sem checar quem chama;
+   - chaves e segredos expostos no front.
+5. Resultado em `docs/ia/AVALIACAO-SEGURANCA.md`: cada achado com gravidade, prova, arquivo:linha e correção proposta. **Não corrigir nada sem aprovação**; cada correção aprovada entra na fila do PLANO-SKILLS.md.
+6. Complemento sem IA, que deve existir de qualquer jeito: testes das regras do Firestore no emulador (`@firebase/rules-unit-testing`) provando que A não lê B. Isso vira teste fixo, roda sempre, e é o que dá para mostrar a um cliente novo.
+
+## Descartados do reel @inema.tds (não avaliar sem pedido do usuário)
 
 - `togg53192-cmd/jailbreaks`: textos para burlar travas de segurança de IAs. **Não usar**: risco ético, jurídico e de segurança, nada a ver com o TPKLOG.
 - `ziwei-doushu`: astrologia chinesa, sem relação.
