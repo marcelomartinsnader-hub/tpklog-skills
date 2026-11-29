@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-29 (modo de pensar do Pedroca)
+- `tpklog-roteirizador-ia`: nova seção "Modo de pensar do Pedroca": entender a intenção (supor e dizer "Entendi assim"), conferir sobra e estouro, propor a saída com a conta, 2 a 3 alternativas diferentes de verdade com uma recomendada, lembrar a conversa, entender lugar citado, "não gostei" traz opções novas, custo por rota explicado; tela por rota/cidade com peso, valor e frete e caixa para mandar cidades a um carro; falhas reais da v3774 e caso Sebastião/Ervália/Divinésia como testes obrigatórios. Arquitetura: o código calcula, a IA só interpreta; modelo pequeno na nuvem (Claude Haiku), sem IA local (Ollama).
+
 ## 2026-11-28 (raio-X do roteirizador)
 - `tpklog-roteirizador-ia`: corrigido o texto das tentativas antigas (a do quadro já respeitava carga e região) e o "não reaproveitar" vale só para a lógica de sugestão; rota fixa adiada; nova seção "vocação do carro" (permitido = regra dura, fornecedor preferencial e regiões preferenciais em ordem com plano B = regra leve); indicador de constância por carro; decisão "sai hoje ou segura" por região; utilitário e todo carro de JF nascem sem pernoite (só o operador marca) e utilitário prefere raio de 100 km.
 

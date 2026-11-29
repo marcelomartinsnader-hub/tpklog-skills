@@ -85,7 +85,7 @@ Cada diretriz vira um item com `tipo` fixo. Tipos mínimos:
 
 - Nomes falados são casados com os cadastros reais (lista de motoristas, fornecedores, rotas e regiões enviada no prompt). Sem casamento seguro → `pergunta`.
 - "Loja" = endereço de entrega; várias NFs do mesmo cliente contam 1.
-- Usar saída estruturada da API do Claude (`output_config.format` com JSON Schema, ou ferramenta com `strict: true`) e validar de novo no servidor. Modelo padrão `claude-opus-5-5`; tratar `stop_reason: "refusal"` e ligar fallback do lado do servidor.
+- Usar saída estruturada da API do Claude (`output_config.format` com JSON Schema, ou ferramenta com `strict: true`) e validar de novo no servidor. Modelo padrão pequeno na nuvem (`claude-haiku-5-5`), porque a IA só interpreta e o código calcula (ver "Modo de pensar do Pedroca"); subir de modelo só se os testes de interpretação falharem; tratar `stop_reason: "refusal"` e ligar fallback do lado do servidor.
 
 ## Montador determinístico (ordem dos passos)
 
@@ -135,6 +135,32 @@ Não há rota fixa, mas há carros **destinados ao mesmo tipo de trabalho**. Ex.
 - **Meta do dono: sair do muito flexível para mais constância.** Indicador semanal de constância: % dos dias em que cada carro rodou na sua vocação (região/fornecedor 1ª opção, 2ª opção, fora). O segundo cérebro aponta quem está fugindo da vocação e sugere ajustar a vocação ou a montagem. Constância cresce aos poucos; nada vira fixo sem o dono aprovar.
 - **Sai hoje ou segura?** Volume nem sempre basta para manter a rota no dia. Por região: mínimo para sair (peso e/ou nº de lojas) e máximo de dias que uma NF pode esperar. O segundo cérebro mostra o que está pendente, há quantos dias, e quanto costuma chegar para lá (histórico), e sugere: sair hoje, segurar até o dia X, ou juntar com a região vizinha do mesmo corredor. NF perto do limite de espera fura a regra e sai. O operador decide.
 - Nunca deduzir lojas fixas desse carro. A vocação é tipo de trabalho, não endereço.
+
+## Modo de pensar do Pedroca (assistente de voz, dono 29/11)
+
+O Pedroca pensa além do pedido, como um roteirizador experiente. Vale para toda versão.
+
+**Quem faz o quê:** o código calcula peso, folga, capacidade, margem, custo e frete (não erra conta, é testável). A IA só entende a frase ("para os lados de Ervália" → região Ervália; "tira Divinésia" → remover a cidade do carro em montagem) e redige a resposta com os números que o código devolveu. A IA nunca inventa número. Modelo: um pequeno na nuvem (Claude Haiku, `claude-haiku-5-5`), centavos por dia de roteirização. IA local (Ollama) **não**: exige máquina ligada com placa de vídeo, pensa pior em português e em conta de carga, e traz manutenção de volta.
+
+A cada pedido, antes de responder:
+1. **Entender a intenção:** motorista, carro, região/cidade/corredor, peso, data. Faltou algo → supor o mais provável e dizer "Entendi assim: …" (corrigível com um toque). Só pergunta quando a suposição for arriscada.
+2. **Conferir o resultado:** passou da capacidade? Sobrou folga? Ficou NF da região sem carro? Tem NF parada há muitos dias?
+3. **Propor a saída sozinho, com a conta.** Ex.: "Para a região de Ervália dá 1.900 kg e o Sebastião leva 1.500. Sugiro tirar Divinésia (400 kg). Ela fica em 'a roteirizar' e junta com os 250 kg de [cidade] num carro de 650 kg. Quer assim?"
+4. **2 a 3 alternativas diferentes de verdade** (por região, por margem, por NFs mais paradas), dizendo qual recomenda e por quê. Duas opções não podem ter rota quase igual (ex.: mesmas cidades em ordem diferente): o código compara as cidades de cada opção e descarta a repetida.
+5. **Lembrar a conversa:** motorista, carro, região e opções já mostradas ficam guardados até o operador trocar de assunto. "Tira Divinésia", "e se juntar com…", "e para os lados de X?" continuam o carro em montagem.
+6. **Lugar citado:** "para os lados de X", "perto de X", "rota de X" → montar com NFs dessa cidade, da região e do corredor dela. Se não houver NF lá, dizer claramente ("Visconde do Rio Branco não tem NF hoje") e mostrar o que há de mais perto, com distância e peso.
+7. **"Não gostei" / "outras opções":** trazer alternativas novas, nunca as já mostradas. Se acabarem, dizer e perguntar o que mudar (região, peso, carro).
+8. **Custo e frete por rota:** cada opção mostra custo e frete a receber calculados para aquela rota (km do Maps, pernoite, ajudante, tabela do cliente). Custo igual em rotas diferentes é suspeito: o Pedroca explica de onde veio (ex.: diária fixa do agregado) ou o teste falha.
+
+**Na tela:** por rota e por cidade, à vista: peso, valor da carga e frete a receber. Clicar numa rota (ex.: Ubá) abre as cidades, com caixa para marcar e mandar para um carro. O que não for marcado continua em "a roteirizar".
+
+**Falhas reais que os testes precisam pegar (v3774, 29/11):** conversa exata:
+1. "bora montar rota para o sebastião" → 3 opções (Leopoldina, SJ Nepomuceno, SJ Nepomuceno de novo): a 2ª e a 3ª eram quase iguais.
+2. "para os lados de ervalia não tem nada?" → "não achei motorista nem carro": esqueceu o Sebastião e ignorou a região.
+3. "não gostei destas alternativas, quero o sebastião para os lados de visconde do rio branco" → repetiu as mesmas 3 opções.
+E o custo saiu R$ 600 nas três rotas, que são diferentes.
+
+Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região respeitada, opções novas após "não gostei", sem opção repetida, custo explicado); caso Sebastião/Ervália/Divinésia (1.900 kg × 1.500 kg → sugere tirar Divinésia 400 kg e juntar com outra cidade num carro de 650 kg); toda opção dentro da capacidade; nenhuma NF some.
 
 ## Fases
 
