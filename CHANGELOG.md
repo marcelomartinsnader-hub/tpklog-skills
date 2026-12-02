@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02 (reels @douglasmaccord DgZ_RUVxPbc e @claudia.explica.ia DgaRzPIRCFd)
+- Nova skill `tpklog-superficie-exposta`: checklist de servidor exposto (portas, SSH, UFW, `.env`, Docker) traduzido para Firebase/Cloud Run: quem chama cada serviço sem login, chaves de conta de serviço, arquivos públicos no Hosting, regras do Firestore/Storage por empresa, buckets e webhook, subdomínios no crt.sh, portas abertas no PC do escritório. Só leitura.
+- `tpklog-ui-visual`: item 13, vocabulário de componentes (toast, skeleton, breadcrumb, accordion, menu kebab) e troca de `alert()`/spinner.
+
 ## 2026-11-29 (reel @igao.ia DekOoMJt1dq, "5 plugins para o Claude Code")
 - `tpklog-kit-ia`: nova seção com veredito dos 5. Strix (teste de invasão por IA) entra como piloto prioritário, focado no risco de SaaS multiempresa: empresa A ver dados da empresa B; só no emulador ou projeto de teste, nunca produção, e com testes fixos das regras do Firestore. agent-skills só para copiar ideias; Context7 e grafo do código já cobertos; 21st.dev descartado (React, o TPKLOG é JS puro).
 
