@@ -37,6 +37,7 @@ A ideia aproveitável não é copiar o visual, e sim **organizar a operação de
 | 10 | Saudação + "7 coisas precisam da sua atenção" | Cabeçalho do painel do gestor com a data e **um resumo do que exige ação hoje** (ex.: "3 canhotos para conferir · 2 ocorrências abertas · 1 coleta sem motorista"), cada parte clicável levando à lista filtrada. Usar as mesmas contagens dos badges da sidebar (uma fonte só). Se não houver pendência, dizer isso ("Nada pendente agora"). | Alta |
 | 11 | Linha de ações rápidas com contador ("Review requests · 3 waiting") | Faixa de 4 a 6 atalhos das tarefas diárias do gestor, cada um com ícone, verbo e contador de pendências: Conferir canhotos (N), Tratar ocorrências (N), Escalar motorista (N coletas sem motorista), Emitir CT-e/MDF-e (N), Baixar relatório. Contador zerado fica discreto, não some (posição fixa, Jakob). | Média |
 | 12 | Card herói com anel de progresso + card de agenda do dia | Card "Hoje": anel com % de entregas do dia concluídas (ex.: 68% = 34 de 50) e 3 números abaixo (em trânsito, atrasadas, ocorrências); ao lado, agenda do dia com coletas/entregas por horário e etiqueta de atraso. Anel só com dado real do dia; atualizar sem piscar a tela. | Média |
+| 13 | Nome certo dos componentes (reel @claudia.explica.ia DgaRzPIRCFd) | **Toast** (aviso curto que some sozinho: "Salvo", "CT-e emitido", com desfazer quando der) no lugar de `alert()`; **skeleton** (contorno cinza da lista enquanto carrega) no lugar de spinner/tela branca; **breadcrumb** (Painel › Cargas › OC 12363715) nas telas de detalhe do desktop; **accordion** (seções que abrem e fecham) em formulários longos e no detalhe da carga; **menu kebab** (⋮) nos cards e linhas para ações secundárias (Editar, Reenviar, Cancelar), deixando a ação principal visível. Um componente de cada, reaproveitado em todas as telas. | Média |
 
 ## Regras
 
@@ -53,10 +54,11 @@ A ideia aproveitável não é copiar o visual, e sim **organizar a operação de
 - Layout sem rolagem horizontal em 360 px de largura.
 - Rolagem do painel sem queda de FPS com CPU 4x lenta no DevTools (`backdrop-filter` é o primeiro suspeito).
 - Contraste AA nos textos sobre cores de status.
+- Item 13: contar `alert(`, `confirm(` e spinners nas telas; cada um é candidato a toast, modal próprio ou skeleton.
 - Contadores do cabeçalho (10), dos atalhos (11) e dos badges da sidebar (6) batem entre si: vêm da mesma consulta.
 
 ## Saída esperada
 
-1. Tabela com os itens (1 a 12, incluindo 2b) classificados (arquivo:linha quando "Já feito").
+1. Tabela com os itens (1 a 13, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.
