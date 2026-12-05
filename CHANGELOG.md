@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (reel @inema.tds DfVYQGcBP3R, 10 repositórios do GitHub)
+- Nova skill `tpklog-engenharia-real`, do `mattpocock/skills` e da ideia do `worktrunk`: (A) diagnóstico com prova, circuito que fica vermelho no sintoma antes de qualquer teoria, 3 a 5 hipóteses, logs `[DEBUG-xxxx]`, teste de regressão e causa no commit, para cumprir "só solução definitiva"; (B) `GLOSSARY.md` com os termos do negócio e notas curtas das decisões do dono; (C) proposta de git worktree para o Terminal 2 também editar, só com ok do dono; (D) melhorias no fim da sessão. Outros 8 repositórios descartados (motivo na skill).
+
 ## 2026-12-02 (reels @douglasmaccord DgZ_RUVxPbc e @claudia.explica.ia DgaRzPIRCFd)
 - Nova skill `tpklog-superficie-exposta`: checklist de servidor exposto (portas, SSH, UFW, `.env`, Docker) traduzido para Firebase/Cloud Run: quem chama cada serviço sem login, chaves de conta de serviço, arquivos públicos no Hosting, regras do Firestore/Storage por empresa, buckets e webhook, subdomínios no crt.sh, portas abertas no PC do escritório. Só leitura.
 - `tpklog-ui-visual`: item 13, vocabulário de componentes (toast, skeleton, breadcrumb, accordion, menu kebab) e troca de `alert()`/spinner.

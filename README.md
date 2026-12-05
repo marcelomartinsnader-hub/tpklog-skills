@@ -16,6 +16,7 @@ Cada skill fica em `skills/<nome>/SKILL.md` e pode ser copiada direto para `.cla
 | `tpklog-baixa-whatsapp` | Baixa de canhoto por foto no WhatsApp: cascata de identificação (QR próprio, código de barras, OCR, contexto, escolha do motorista), confirmação, conferência, auditoria e travas de custo |
 | `tpklog-autopilot` | Cria o comando `/autopilot`: todo pedido roda o mesmo fluxo de 10 etapas (brainstorm, plano, TDD, ciclos de review, PR, merge, limpeza) |
 | `tpklog-superficie-exposta` | O que do TPKLOG está aberto para a internet (Cloud Run, Hosting, Storage, regras, domínios, PC do escritório), só leitura |
+| `tpklog-engenharia-real` | Diagnóstico com prova antes de todo conserto (circuito vermelho, hipóteses, teste de regressão), glossário do negócio e decisões do dono, dois terminais em paralelo com git worktree |
 | `tpklog-roteirizador-ia` | Roteirizador automático: diretrizes por texto/voz viram regras (Claude), montador determinístico com rotas e corredores, rascunho no quadro, aprendizado com os ajustes do operador |
 
 ## Como instalar (no terminal, dentro do projeto TPKLOG)
