@@ -46,6 +46,14 @@ nenhum conserto entra sem a causa provada.
 Conferir na avaliação: os últimos consertos (ex.: lentidão da planilha, pulo ao escolher motorista, avisos presos) seguiram
 esses passos? Algum foi paliativo (esconder o sintoma, `try/catch` vazio, `setTimeout` para "dar tempo")?
 
+## Parte A2. Antes de editar um arquivo (ideia do ECC, sem instalar)
+
+Na primeira edição de cada arquivo da sessão, antes de mudar, escrever na resposta:
+1. quem usa o que vai mudar: buscar no código (grep) as chamadas da função, campo ou tela alterada e listar arquivo:linha;
+2. o pedido do Marcelo que justifica a mudança, copiado como ele escreveu.
+Se a busca mostrar uso que o pedido não cobre (ex.: a mesma função serve o bot e o desktop), parar e avisar antes de editar.
+É uma regra de comportamento, não um hook: não instalar plugin para isso.
+
 ## Parte B. Glossário do negócio e decisões do dono
 
 1. Criar `GLOSSARY.md` na raiz do app: **uma linha por termo**, como o Marcelo fala, e o nome usado no código.
@@ -95,4 +103,7 @@ voltam para a `tpklog-padrao-base`.
 - `thedotmack/claude-mem`: memória com serviço próprio e sincronização em nuvem de terceiros. Já temos `CLAUDE.md` e memória do projeto.
 - `github/spec-kit`: já coberto por `tpklog-autopilot` e `tpklog-harness-ia`.
 - `floci-io/floci`: imita a AWS; o TPKLOG é Firebase, que tem emulador próprio.
+- Plugin ECC (Everything Claude Code, `affaan-m/ECC`, reel @classaction.ia DgnHLZMoyOM, 06/12): 72 agentes, 328 skills
+  genéricas e ~28 hooks em toda ferramenta. Avaliado e reprovado para o TPKLOG (estudo em `estudos/reel-classactionia-DgnHLZMoyOM.md`).
+  Só a ideia da Parte A2 foi aproveitada.
 - `D4Vinci/Scrapling` (raspagem em Python), `NVIDIA/auto-ontology`, `DiscImageStudio`, `MoneyPrinterTurbo`: sem relação com o app.
