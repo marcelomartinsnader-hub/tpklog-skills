@@ -10,7 +10,7 @@ Origem (25/11/2026): três reels de dashboard avaliados juntos.
 - @code.xr DfcQ2TrTbGV ("Dashboard V22"): tokens CSS, grid bento, sidebar em pílula, KPIs com mini barras, vidro fosco.
 - @code.xr DgC6ruhT2NZ ("Glassy Sidebar V10"): sidebar com item ativo, badges e modo recolhido.
 - @code.xr DfeTS2Jzcgx ("Glassy Dashboard V24", acrescentado no mesmo dia): cabeçalho "N coisas precisam de você", barra de ações rápidas com contador, card do dia com anel de meta + agenda, gráfico com seletor de período (itens 10 a 12 e ajuste no 7).
-- @code.xr Dgj0ZD8tVR9 ("Dashboard V63", 10/12/2026, o dono adorou): tema branco + vinho. Virou a seção "Tema vinho" (itens 14 a 20). Protótipo do Início do dia em claro e escuro: https://claude.ai/artifact/VLpeE6i9pX3W7vrXgda8JV
+- @code.xr Dgj0ZD8tVR9 ("Dashboard V63", 10/12/2026, o dono adorou): tema branco + vinho. Virou a seção "Tema vinho" (itens 14 a 22; o foco é o movimento das tags, item 21). Protótipo do Início do dia em claro e escuro: https://claude.ai/artifact/VLpeE6i9pX3W7vrXgda8JV
 
 A ideia aproveitável não é copiar o visual, e sim **organizar a operação de transporte em etapas visíveis**, com números grandes e detalhe sem trocar de tela. Complementa a `tpklog-ux-motion` (leis de UX e animação continuam valendo).
 
@@ -55,6 +55,8 @@ O que o reel mostra: fundo quase branco e quente, uma única cor de marca (vinho
 | 18 | Semana em faixa + agenda com barra de cor | Card ao lado do herói: dia grande em vinho, faixa seg a dom com hoje em pílula vinho e pontos nos dias com saída/prazo, e a lista do dia (lembrete 6:45 do bot, saídas com placa e motorista, conferência de canhotos, fechamento 20h). Barra de cor fina à esquerda do texto do item, não borda lateral no card inteiro. | Média |
 | 19 | KPIs com um destaque e cartões por rota | Fileira de 4 KPIs brancos (ícone em círculo, chip de variação, número grande) com **um só** em vinho cheio, o mais importante do momento (ex.: receita do mês, número oficial do ERP). Abaixo, cartões por rota no lugar dos cartões de cliente: iniciais da rota, chip de status, carro e motorista, e uma faixa com NFs, kg e entregues. Filtro Todas / Interior / JF em botões segmentados. | Média |
 | 20 | Pílulas, cantos e elevação ao passar o mouse | Botões e itens de menu em pílula (`border-radius: 999px`), altura mínima 44 px; cartões com raio 22 a 28 px e borda de 1 px em vez de sombra pesada; ao passar o mouse o cartão sobe 3 px em 180 ms (`transform`). Sidebar por seções em maiúsculas pequenas (PRINCIPAL, OPERAÇÃO, FINANCEIRO), ativo em pílula vinho, badge âmbar/vermelho só quando é pendência real. | Média |
+| 21 | **Movimento das tags (o que o dono mais gostou, 10/12)** | Prioridade da seção. Medido quadro a quadro no reel: (a) **pílula que desliza**: o fundo do item ativo do menu é UM elemento só que escorrega até o item clicado (`transform: translateY`, 380 ms, `cubic-bezier(.3,1.25,.5,1)`, um leve passar do ponto e voltar), o texto troca de cor junto; o mesmo nos filtros segmentados (Todas / Interior / JF, 3 meses / 6 meses) com `translateX`. Nunca recriar o fundo em cada item: um só elemento posicionado pela posição do item ativo. (b) **tags que pulam no lugar**: chips de status e de variação entram com escala 0,6 → 1 e opacidade, 420 ms, mola leve, uma depois da outra (70 ms entre elas, começando ~220 ms depois do cartão). (c) **cartões em cascata**: ao trocar o filtro, os cartões entram de baixo (14 px), de desfocado (blur 4 px) para nítido, 450 ms, 70 ms entre um e outro. (d) **números que rolam**: cada dígito é uma coluna 0-9 que desliza até o valor (900 ms, 70 ms de atraso por dígito), estilo contador de carro; leitor de tela recebe o número inteiro (`aria-label`). Tudo só com `transform`/`opacity`/`filter`; nada anima em atualização ao vivo, só em clique e na primeira carga; com `prefers-reduced-motion` tudo vira troca direta. | Alta |
+| 22 | Cor (secundário, 10/12) | O dono deixou propor cor, como foco secundário. Três opções do token `--acento`, todas com texto branco AA no cheio: vinho `#7A1C3A`/`#A3305A`, petróleo `#0E4A5A`/`#1A6B7E`, âmbar queimado `#8A3B12`/`#B0541F` (no escuro, o texto de destaque clareia: `#F0A9C0`, `#8FD3E3`, `#F2B48A`). O lima `#D4FF3A` aprovado na Busca continua até ele escolher. | Baixa |
 
 **Não adotar do reel:** foto de fundo com vidro fosco (item 9), animação de abertura com logo, React/Framer Motion/Tailwind e o código oferecido por comentário (terceiro, não auditado). App do motorista: só os itens 14 e 15 (cores e status), com os alvos de toque da `tpklog-ux-motion`.
 
@@ -80,6 +82,6 @@ O que o reel mostra: fundo quase branco e quente, uma única cor de marca (vinho
 
 ## Saída esperada
 
-1. Tabela com os itens (1 a 20, incluindo 2b) classificados (arquivo:linha quando "Já feito").
+1. Tabela com os itens (1 a 22, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.
