@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (cores)
+- `tpklog-ui-visual` item 22: âmbar descartado pelo dono; ficam 3 possibilidades para o `--acento` (lima atual, vinho, petróleo), com token `--on` para o texto sobre o destaque.
+
 ## 2026-12-10 (retorno do dono sobre o reel Dashboard V63)
 - `tpklog-ui-visual`: item 21, movimento das tags (o que ele mais gostou): pílula única que desliza no menu e nos filtros, chips que pulam no lugar em cascata, cartões que entram desfocados → nítidos, dígitos que rolam; tempos e curvas medidos no reel. Item 22: três opções de cor para o `--acento` (vinho, petróleo, âmbar), foco secundário. Protótipo clicável no mesmo link.
 - `tpklog-ux-motion`: pílula que desliza e tags que pulam.
