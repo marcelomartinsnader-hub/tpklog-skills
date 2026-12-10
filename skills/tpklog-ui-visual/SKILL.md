@@ -1,6 +1,6 @@
 ---
 name: tpklog-ui-visual
-description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status. Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
+description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam). Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
 ---
 
 # TPKLOG: padrão visual de painéis
@@ -10,6 +10,7 @@ Origem (25/11/2026): três reels de dashboard avaliados juntos.
 - @code.xr DfcQ2TrTbGV ("Dashboard V22"): tokens CSS, grid bento, sidebar em pílula, KPIs com mini barras, vidro fosco.
 - @code.xr DgC6ruhT2NZ ("Glassy Sidebar V10"): sidebar com item ativo, badges e modo recolhido.
 - @code.xr DfeTS2Jzcgx ("Glassy Dashboard V24", acrescentado no mesmo dia): cabeçalho "N coisas precisam de você", barra de ações rápidas com contador, card do dia com anel de meta + agenda, gráfico com seletor de período (itens 10 a 12 e ajuste no 7).
+- @code.xr Dgj0ZD8tVR9 ("Dashboard V63", 10/12/2026, o dono adorou): tema branco + vinho. Virou a seção "Tema vinho" (itens 14 a 20). Protótipo do Início do dia em claro e escuro: https://claude.ai/artifact/VLpeE6i9pX3W7vrXgda8JV
 
 A ideia aproveitável não é copiar o visual, e sim **organizar a operação de transporte em etapas visíveis**, com números grandes e detalhe sem trocar de tela. Complementa a `tpklog-ux-motion` (leis de UX e animação continuam valendo).
 
@@ -39,6 +40,26 @@ A ideia aproveitável não é copiar o visual, e sim **organizar a operação de
 | 12 | Card herói com anel de progresso + card de agenda do dia | Card "Hoje": anel com % de entregas do dia concluídas (ex.: 68% = 34 de 50) e 3 números abaixo (em trânsito, atrasadas, ocorrências); ao lado, agenda do dia com coletas/entregas por horário e etiqueta de atraso. Anel só com dado real do dia; atualizar sem piscar a tela. | Média |
 | 13 | Nome certo dos componentes (reel @claudia.explica.ia DgaRzPIRCFd) | **Toast** (aviso curto que some sozinho: "Salvo", "CT-e emitido", com desfazer quando der) no lugar de `alert()`; **skeleton** (contorno cinza da lista enquanto carrega) no lugar de spinner/tela branca; **breadcrumb** (Painel › Cargas › OC 12363715) nas telas de detalhe do desktop; **accordion** (seções que abrem e fecham) em formulários longos e no detalhe da carga; **menu kebab** (⋮) nos cards e linhas para ações secundárias (Editar, Reenviar, Cancelar), deixando a ação principal visível. Um componente de cada, reaproveitado em todas as telas. | Média |
 
+## Tema vinho (reel Dashboard V63, 10/12/2026)
+
+O que o reel mostra: fundo quase branco e quente, uma única cor de marca (vinho/bordô) usada com economia, cartões brancos de canto bem redondo (22 a 28 px), botões em pílula (escuro = ação principal, claro = secundária), um card herói vinho com uma palavra em serifa itálica no título, anel de progresso que se desenha, números que contam até o valor, faixa da semana com o dia de hoje em pílula vinho, agenda com barra de cor por item, KPIs com ícone em círculo e chip de variação (um só KPI em vinho cheio), cartões de cliente com iniciais e chip de status, sidebar por seções (MAIN, BUSINESS...) com item ativo em pílula e badges. O fundo do reel é foto com vidro fosco: **isso não entra** (item 9 continua valendo).
+
+**Só aplicar depois que o dono aprovar o protótipo.** Trocar a cor de marca do app inteiro é decisão dele: começar pela tela piloto (Início do dia / painel do gestor) e pelos tokens.
+
+| # | Padrão do reel | Tradução para o TPKLOG | Prioridade |
+|---|---|---|---|
+| 14 | Paleta branco + vinho, claro e escuro | Tokens (somam ao 2b). Claro: `--bg #F6F1EF`, `--sf #FFFFFF`, `--sf2 #FBF7F6`, `--ln #EADFE2`, `--ink #1E1418`, `--mu #6B5860`, `--vi #7A1C3A`, `--vi2 #A3305A`, `--vis #F5E4EA`. Escuro: `--bg #141012`, `--sf #1E181B`, `--sf2 #251E21`, `--ln #352A2F`, `--ink #F4ECEE`, `--mu #B9A7AE`, `--vis #3A1E28`, texto de destaque `--vit #F0A9C0` (o vinho puro não tem contraste como texto no escuro). Os dois temas trocam por uma classe no `<html>`, sem duplicar CSS. | Alta |
+| 15 | Vinho é marca, não status | **Vinho nunca indica problema.** Status continuam com cores próprias e texto: no prazo verde (`#1E6B45` sobre `#E2F2E8`), atrasada âmbar (`#8A4B00` sobre `#FCEBD3`), ocorrência vermelho vivo (`#B3261E` sobre `#FBE1DE`), sempre com a palavra no chip ("● Ocorrência"). Vermelho e vinho lado a lado confundem: conferir no protótipo que dá para separar sem ler. | Alta |
+| 16 | Card herói vinho com palavra em serifa itálica | Um por tela, só no Início do dia: resumo do dia em uma frase escrita a partir dos dados (rotas no horário, ocorrência aberta, o que o Pedroca sugeriu), 3 números grandes, anel de % entregue e 2 botões (Ver no mapa, Abrir ocorrência). A serifa itálica (Instrument Serif, Google Fonts, gratuita) só numa palavra do título; resto em Inter. Nada de serifa em tabela ou formulário. | Média |
+| 17 | Números que contam e anel que se desenha | Ao abrir a tela, o número do herói conta de 0 até o valor e o anel se desenha, em no máximo 900 ms, com `requestAnimationFrame` e `font-variant-numeric: tabular-nums` (os dígitos não pulam). Só na primeira carga; atualização ao vivo troca o número sem animar. Com `prefers-reduced-motion`, mostra o valor final direto. | Média |
+| 18 | Semana em faixa + agenda com barra de cor | Card ao lado do herói: dia grande em vinho, faixa seg a dom com hoje em pílula vinho e pontos nos dias com saída/prazo, e a lista do dia (lembrete 6:45 do bot, saídas com placa e motorista, conferência de canhotos, fechamento 20h). Barra de cor fina à esquerda do texto do item, não borda lateral no card inteiro. | Média |
+| 19 | KPIs com um destaque e cartões por rota | Fileira de 4 KPIs brancos (ícone em círculo, chip de variação, número grande) com **um só** em vinho cheio, o mais importante do momento (ex.: receita do mês, número oficial do ERP). Abaixo, cartões por rota no lugar dos cartões de cliente: iniciais da rota, chip de status, carro e motorista, e uma faixa com NFs, kg e entregues. Filtro Todas / Interior / JF em botões segmentados. | Média |
+| 20 | Pílulas, cantos e elevação ao passar o mouse | Botões e itens de menu em pílula (`border-radius: 999px`), altura mínima 44 px; cartões com raio 22 a 28 px e borda de 1 px em vez de sombra pesada; ao passar o mouse o cartão sobe 3 px em 180 ms (`transform`). Sidebar por seções em maiúsculas pequenas (PRINCIPAL, OPERAÇÃO, FINANCEIRO), ativo em pílula vinho, badge âmbar/vermelho só quando é pendência real. | Média |
+
+**Não adotar do reel:** foto de fundo com vidro fosco (item 9), animação de abertura com logo, React/Framer Motion/Tailwind e o código oferecido por comentário (terceiro, não auditado). App do motorista: só os itens 14 e 15 (cores e status), com os alvos de toque da `tpklog-ux-motion`.
+
+**Como conferir o tema:** contraste AA de `--mu` sobre `--sf` e `--bg` nos dois temas; texto branco sobre o vinho do herói; ninguém confunde "Ocorrência" com o vinho da marca numa olhada (pedir ao dono); troca claro/escuro sem recarregar; contagem e anel desligados com reduzir movimento ativo.
+
 ## Regras
 
 - Cores e raios em CSS custom properties num único arquivo de tokens; nada de cor solta no meio do código.
@@ -59,6 +80,6 @@ A ideia aproveitável não é copiar o visual, e sim **organizar a operação de
 
 ## Saída esperada
 
-1. Tabela com os itens (1 a 13, incluindo 2b) classificados (arquivo:linha quando "Já feito").
+1. Tabela com os itens (1 a 20, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.
