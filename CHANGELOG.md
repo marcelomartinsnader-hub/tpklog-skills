@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (retorno do dono sobre o reel Dashboard V63)
+- `tpklog-ui-visual`: item 21, movimento das tags (o que ele mais gostou): pílula única que desliza no menu e nos filtros, chips que pulam no lugar em cascata, cartões que entram desfocados → nítidos, dígitos que rolam; tempos e curvas medidos no reel. Item 22: três opções de cor para o `--acento` (vinho, petróleo, âmbar), foco secundário. Protótipo clicável no mesmo link.
+- `tpklog-ux-motion`: pílula que desliza e tags que pulam.
+
 ## 2026-12-10 (reel @code.xr Dgj0ZD8tVR9, "Dashboard V63")
 - `tpklog-ui-visual`: seção "Tema vinho" (itens 14 a 20): tokens branco + vinho em claro e escuro, vinho só como marca (status com cores próprias e texto), card herói com palavra em serifa itálica, números que contam e anel que se desenha (até 900 ms, respeita reduzir movimento), semana em faixa + agenda, KPIs com um destaque, cartões por rota, pílulas e cantos redondos. Vidro fosco e foto de fundo continuam fora. Protótipo: https://claude.ai/artifact/VLpeE6i9pX3W7vrXgda8JV (aguarda aprovação do dono).
 - `tpklog-ux-motion`: número que conta / anel que se desenha na Parte 2.

@@ -38,6 +38,7 @@ Aplicar só onde comunica estado ou orienta o usuário. Em app operacional, anim
 - **Staging:** destacar a próxima ação (ex.: botão "Próxima entrega" ganha destaque quando a atual é concluída).
 - **Secondary action:** pequenos sinais auxiliares, como badge pulsando para nova coleta atribuída, sem distrair.
 - **Número que conta / anel que se desenha** (reel Dashboard V63, 10/12/2026): só no número principal do painel, na primeira carga, até 900 ms com ease-out e dígitos tabulares; atualização ao vivo não anima. Detalhe no item 17 da `tpklog-ui-visual`.
+- **Pílula que desliza e tags que pulam** (o dono adorou, 10/12): indicador único que escorrega até o item ativo (menu e filtros), chips que entram com escala e cascata entre cartões. Números e curvas no item 21 da `tpklog-ui-visual`.
 - **Arcos:** útil em movimento de marcador no mapa/rota; não forçar em UI comum.
 - **Squash and stretch, pose to pose, solid drawing, appeal:** baixa prioridade no TPKLOG. Use apenas em ilustrações de estado vazio, onboarding ou ícones, se o design system permitir.
 
