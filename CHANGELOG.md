@@ -4,6 +4,9 @@
 - `tpklog-ui-visual`: seção "Tema vinho" (itens 14 a 20): tokens branco + vinho em claro e escuro, vinho só como marca (status com cores próprias e texto), card herói com palavra em serifa itálica, números que contam e anel que se desenha (até 900 ms, respeita reduzir movimento), semana em faixa + agenda, KPIs com um destaque, cartões por rota, pílulas e cantos redondos. Vidro fosco e foto de fundo continuam fora. Protótipo: https://claude.ai/artifact/VLpeE6i9pX3W7vrXgda8JV (aguarda aprovação do dono).
 - `tpklog-ux-motion`: número que conta / anel que se desenha na Parte 2.
 
+## 2026-12-06 (reel @classaction.ia DgnHLZMoyOM, plugin ECC "Everything Claude Code")
+- `tpklog-engenharia-real`: nova Parte A2, antes da primeira edição de cada arquivo listar quem usa o que vai mudar (arquivo:linha) e copiar o pedido do Marcelo; se houver uso não coberto, avisar antes. Ideia do hook "fact-forcing gate" do ECC, como regra e não como plugin. O plugin em si foi reprovado (motivo na skill e no estudo).
+
 ## 2026-12-05 (reel @inema.tds DfVYQGcBP3R, 10 repositórios do GitHub)
 - Nova skill `tpklog-engenharia-real`, do `mattpocock/skills` e da ideia do `worktrunk`: (A) diagnóstico com prova, circuito que fica vermelho no sintoma antes de qualquer teoria, 3 a 5 hipóteses, logs `[DEBUG-xxxx]`, teste de regressão e causa no commit, para cumprir "só solução definitiva"; (B) `GLOSSARY.md` com os termos do negócio e notas curtas das decisões do dono; (C) proposta de git worktree para o Terminal 2 também editar, só com ok do dono; (D) melhorias no fim da sessão. Outros 8 repositórios descartados (motivo na skill).
 
