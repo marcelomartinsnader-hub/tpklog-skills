@@ -1,6 +1,6 @@
 ---
 name: tpklog-ux-motion
-description: Audita e melhora telas do TPKLOG aplicando leis de UX (Fitts, Hick, Miller, Doherty, Postel, Jakob) e princípios de animação/microinteração de forma sóbria. Use ao criar ou revisar telas, formulários, listas, botões, feedbacks de carregamento ou animações no app TPKLOG.
+description: Audita e melhora telas do TPKLOG aplicando leis de UX (Fitts, Hick, Miller, Doherty, Postel, Jakob) e princípios de animação/microinteração de forma sóbria, incluindo view transition entre abas e lista → detalhe. Use ao criar ou revisar telas, formulários, listas, botões, feedbacks de carregamento ou animações no app TPKLOG.
 ---
 
 # TPKLOG: leis de UX e microinterações
@@ -41,6 +41,22 @@ Aplicar só onde comunica estado ou orienta o usuário. Em app operacional, anim
 - **Pílula que desliza e tags que pulam** (o dono adorou, 10/12): indicador único que escorrega até o item ativo (menu e filtros), chips que entram com escala e cascata entre cartões. Números e curvas no item 21 da `tpklog-ui-visual`.
 - **Arcos:** útil em movimento de marcador no mapa/rota; não forçar em UI comum.
 - **Squash and stretch, pose to pose, solid drawing, appeal:** baixa prioridade no TPKLOG. Use apenas em ilustrações de estado vazio, onboarding ou ícones, se o design system permitir.
+
+## Parte 3: efeitos de "site caro" (reel @claudia.explica.ia DgnMVxMtLFo, 11/12/2026)
+
+O reel mostra um site de imobiliária indo "do barato ao caro" com 5 efeitos empilhados. São efeitos de **site de vitrine** (a pessoa rola e contempla). O TPKLOG é **ferramenta de trabalho** (o operador clica, digita e confere planilha o dia todo). Veredito por efeito:
+
+| Efeito | Veredito | Por quê / como |
+|---|---|---|
+| **View transition** (a tela "se transforma" na outra) | **ADOTAR** | Único que ajuda o operador: mostra de onde a coisa veio. Usar a View Transitions API nativa (`document.startViewTransition`, mesma página; o TPKLOG é JS puro sem build, sem biblioteca). Onde: (a) troca de aba do layout master, só cross-fade curto no conteúdo, menu e topo fixos (`view-transition-name` neles para não piscarem); (b) linha da NF/carro/motorista que abre no painel ou modal de detalhe: a linha "cresce" até o painel e volta ao fechar (`view-transition-name` único só no elemento clicado, retirado depois). Até 250 ms, ease-out. **Nunca** em atualização ao vivo (Firestore, Draft Sync, status chegando), em digitação, em filtro digitado letra a letra ou em rolagem da planilha virtualizada. Sem suporte no navegador ou com `prefers-reduced-motion`: troca direta, mesmo código (`if (!document.startViewTransition \|\| reduzir) { atualiza(); return; }`). Durante a transição a página não aceita clique: por isso o teto de 250 ms e não encadear duas. |
+| **Smooth scroll com inércia** (Lenis e parecidos) | **NÃO** | Sequestra a rolagem: a roda do mouse fica "mole", atrapalha a planilha virtualizada, o arrastar de colunas e o Ctrl+F, e pesa em PC fraco. A rolagem nativa do navegador já é a certa. No máximo `scroll-behavior: smooth` em clique de âncora ("ir para o topo", "ir para a NF"), com reduzir movimento respeitado. |
+| **Texto revelado por máscara** (título surge de baixo, cortado) | **NÃO no app** | Atrasa a leitura de algo que o operador precisa ler já. Fica guardado para uma futura página de venda do TPKLOG a outras transportadoras. |
+| **Foto viva no topo** (vídeo/zoom lento de fundo) | **NÃO** | Peso de rede e distração; mesma decisão do vidro fosco e da foto de fundo da `tpklog-ui-visual` (itens 9 e "não adotar"). Login segue a referência aprovada do layout master. |
+| **Scrollytelling com pin** (seção trava e conta uma história enquanto rola) | **NÃO no app** | Contrário à planilha e às listas: o usuário rola para achar, não para assistir. Só serviria na página de venda futura. |
+
+Regra que sai do reel: **o mesmo conteúdo parece outro produto só pelo movimento**. No TPKLOG isso vale para a view transition e para o que já está nos itens 17 e 21 da `tpklog-ui-visual` (números, pílula, tags); nada além disso.
+
+Como conferir (view transition): abrir e fechar 20 NFs seguidas sem travar clique; trocar de aba com a planilha cheia sem queda de quadros (Performance do Chrome, nada acima de 50 ms); com status chegando ao vivo, nada anima; com "reduzir movimento" do Windows ligado, troca seca; no Firefox antigo, funciona sem animação.
 
 ## Regras obrigatórias
 

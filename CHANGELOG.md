@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 (reel @claudia.explica.ia DgnMVxMtLFo, "5 efeitos de site caro")
+- `tpklog-ux-motion`: nova Parte 3. Dos 5 efeitos, só a **view transition** entra (troca de aba do layout master e linha → detalhe de NF/carro/motorista, até 250 ms, API nativa, nunca em atualização ao vivo, fallback seco). Smooth scroll com inércia, texto por máscara, foto viva e scrollytelling ficam fora do app (sequestram a rolagem ou atrasam a leitura); os dois últimos guardados para uma futura página de venda.
+
 ## 2026-12-10 (cores)
 - `tpklog-ui-visual` item 22: âmbar descartado pelo dono; ficam 3 possibilidades para o `--acento` (lima atual, vinho, petróleo), com token `--on` para o texto sobre o destaque. Cada operador escolhe a cor (3 bolinhas ao lado do claro/escuro), salva na preferência dele.
 
