@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-12 (reels @pedrozanatta1 Dgn4ThJgSBx e @jorgedaweb Dg06bz9Mhxk, animações "pelo nome")
+- `tpklog-ux-motion`: nova Parte 4 com veredito de cada nome. Regra principal: o que o operador usa dezenas de vezes por dia (menu do botão direito, dropdowns, combos, filtros) abre na hora, sem animação. Entram: botão que afunda ao clicar, hover em até 120 ms, ícone que vira ✓ ao copiar/salvar, véu escuro atrás de modal. Conferir: cabeçalho da planilha fixo, dropdown com teclado, voltar ao topo só em lista longa. Fora: botão magnético, luz no cursor, cartão que inclina, cursor próprio, scroll reveal, efeito elástico.
+
 ## 2026-12-11 (reel @claudia.explica.ia DgnMVxMtLFo, "5 efeitos de site caro")
 - `tpklog-ux-motion`: nova Parte 3. Dos 5 efeitos, só a **view transition** entra (troca de aba do layout master e linha → detalhe de NF/carro/motorista, até 250 ms, API nativa, nunca em atualização ao vivo, fallback seco). Smooth scroll com inércia, texto por máscara, foto viva e scrollytelling ficam fora do app (sequestram a rolagem ou atrasam a leitura); os dois últimos guardados para uma futura página de venda.
 
