@@ -58,6 +58,28 @@ Regra que sai do reel: **o mesmo conteúdo parece outro produto só pelo movimen
 
 Como conferir (view transition): abrir e fechar 20 NFs seguidas sem travar clique; trocar de aba com a planilha cheia sem queda de quadros (Performance do Chrome, nada acima de 50 ms); com status chegando ao vivo, nada anima; com "reduzir movimento" do Windows ligado, troca seca; no Firefox antigo, funciona sem animação.
 
+## Parte 4: animações "pelo nome" e detalhes de design (reels @pedrozanatta1 Dgn4ThJgSBx e @jorgedaweb Dg06bz9Mhxk, 12/12/2026)
+
+Os dois reels ensinam a **pedir o efeito pelo nome** ao Claude Code. Abaixo, o veredito de cada nome para o TPKLOG (ferramenta de trabalho, operador o dia todo na planilha). A regra que manda em todas: **o que o operador usa dezenas de vezes por dia abre na hora, sem animação** (item 7 do @jorgedaweb). Movimento só para confirmar, orientar ou mostrar de onde a coisa veio.
+
+| Nome | Veredito | Como / por quê |
+|---|---|---|
+| **Uso frequente sem animação** | **ADOTAR (regra)** | Menu do botão direito, dropdowns, combo de motorista/ajudante/carro, filtros, troca de linha na planilha, atalhos de teclado: aparecem no mesmo quadro (0 ms). Animação de entrada só em coisa rara (modal de confirmação, painel de detalhe). Conferir se a pílula e as tags do item 21 da `tpklog-ui-visual` não atrasam o clique seguinte (o clique nunca espera a animação). |
+| **Pulsar pra confirmar** (botão afunda ao clicar) | **ADOTAR** | `:active { transform: scale(.97) }` em 80–100 ms em botões de ação (Salvar, Mandar, Emitir, OK). Só `transform`; o clique é processado na hora, a animação é só retorno visual. |
+| **Hover feedback** | **ADOTAR** | Linha da planilha, item de menu, botão e chip mudam de fundo ao passar o mouse, em até 120 ms ou sem transição; `cursor: pointer` em tudo que é clicável e nada mais. Não usar sombra que "pula" nem mudar tamanho (empurra o layout). |
+| **Ícone com desfoque na troca** (copiar → ✓) | **ADOTAR, pontual** | Copiar nº da NF/chave/placa, Salvar → ✓: um ícone vira o outro com `opacity` + `filter: blur(2px)` em ≤150 ms, volta após ~1,5 s. Nunca em status ao vivo. |
+| **Escurecer o fundo** | **ADOTAR** | Modal e painel lateral sobre a planilha: fundo com véu (`rgba(0,0,0,.35)` no claro, `.55` no escuro), sem blur (pesa em PC fraco). Clique no véu ou Esc fecha, exceto em formulário com dado digitado (pede confirmação). |
+| **Expandir o cartão** | já coberto | É a view transition da Parte 3 (linha cresce até o detalhe). |
+| **Sticky nav** | **CONFERIR** | Topo e menu fixos já existem; garantir também **cabeçalho da planilha fixo** (`position: sticky; top: 0`) e primeira coluna fixa onde houver rolagem lateral, nos dois modos de cor e com a planilha virtualizada. |
+| **Dropdown menu** | **CONFERIR** | Abre na hora (regra acima), seta do teclado navega, Esc fecha, item ativo marcado, não corta na borda da tela (abre para cima se faltar espaço). |
+| **Back to top** | **TALVEZ** | Só nas listas longas sem planilha virtualizada (relatórios, histórico). Botão discreto após 2 telas de rolagem, `scroll-behavior: smooth` respeitando reduzir movimento. |
+| **Magnetic button, cursor spotlight, tilt card, custom cursor** | **NÃO** | Mexem no alvo ou no cursor: pioram a precisão (lei de Fitts), distraem e pesam. Efeito de vitrine; guardar para a futura página de venda do TPKLOG. |
+| **Scroll reveal, revelar com máscara** | **NÃO no app** | Atrasam a leitura (mesma decisão da Parte 3). |
+| **Smooth scrolling (inércia)** | **NÃO** | Já decidido na Parte 3. |
+| **Efeito elástico** (lista estica e volta no fim) | **NÃO** | No celular o sistema já faz; no desktop atrapalha a rolagem da planilha. |
+
+Como conferir a Parte 4: gravar a tela (Performance do Chrome) abrindo o menu do botão direito e o combo de motorista: o menu aparece no primeiro quadro após o clique; 30 cliques seguidos em Salvar/OK sem nenhum perdido; `grep` por `transition` em `.dropdown`, `.menu`, `.ctx` e combos não acha duração acima de 0; com "reduzir movimento" ligado, nada anima.
+
 ## Regras obrigatórias
 
 - Respeitar `prefers-reduced-motion` (web) e a configuração de reduzir movimento do sistema (iOS/Android). Com ela ativa, trocar animações por mudanças instantâneas ou fade curto.
