@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13 (reel @jorgedaweb Dg1CcgPszkw, login "sem cara de IA")
+- `tpklog-ui-visual`: item 24, placar dos 7 passos do reel contra o login aprovado do layout master (a referência vence). Já feito: sem abas, arte da marca no desktop, "Entrar como <último usuário>". Conflita/fora: Google e Apple primeiro, e-mail escondido atrás de botão, tirar o cartão. Pertinente: 24a login no celular com arte em cima e botões na zona do polegar (só no @media ≤767 px); 24b link "Privacidade e termos" no rodapé, só com texto aprovado pelo Marcelo; 24c chip "Último usado" no método de entrada (senha ou Google).
+
 ## 2026-12-12 (reels @pedrozanatta1 Dgn4ThJgSBx e @jorgedaweb Dg06bz9Mhxk, animações "pelo nome")
 - `tpklog-ux-motion`: nova Parte 4 com veredito de cada nome. Regra principal: o que o operador usa dezenas de vezes por dia (menu do botão direito, dropdowns, combos, filtros) abre na hora, sem animação. Entram: botão que afunda ao clicar, hover em até 120 ms, ícone que vira ✓ ao copiar/salvar, véu escuro atrás de modal. Conferir: cabeçalho da planilha fixo, dropdown com teclado, voltar ao topo só em lista longa. Fora: botão magnético, luz no cursor, cartão que inclina, cursor próprio, scroll reveal, efeito elástico.
 

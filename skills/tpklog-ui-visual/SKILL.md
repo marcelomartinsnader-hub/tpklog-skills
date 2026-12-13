@@ -65,6 +65,30 @@ O que o reel mostra: fundo quase branco e quente, uma única cor de marca (vinho
 
 **Como conferir o tema:** contraste AA de `--mu` sobre `--sf` e `--bg` nos dois temas; texto branco sobre o vinho do herói; ninguém confunde "Ocorrência" com o vinho da marca numa olhada (pedir ao dono); troca claro/escuro sem recarregar; contagem e anel desligados com reduzir movimento ativo.
 
+## Item 24: login sem "cara de IA" (reel @jorgedaweb Dg1CcgPszkw, 13/12/2026)
+
+O reel refaz, em 7 passos, a tela de login genérica que a IA entrega (abas Entrar/Criar conta, cartão branco, "Bem-vindo de volta 👋", e-mail + senha soltos, ícones sociais pequenos). O login do TPKLOG **já tem referência aprovada pixel a pixel** (`referencias/layout-master/login.html` e README, decisão de 11/12: cartão sobre fundo escuro `#0B0D10`, opção B). **A referência vence o reel.** Placar:
+
+| Passo do reel | TPKLOG | Veredito |
+|---|---|---|
+| 1. Apagar as abas Entrar/Criar conta | Referência não tem abas; "Criar meu acesso" é um link embaixo | Já feito |
+| 2. Google e Apple primeiro | Acesso é criado pelo master da empresa (e-mail/CPF + senha); Google já existe como secundário. Apple: escritório em Windows, ninguém usa Apple ID para trabalho | Não se aplica (não adicionar Apple, não subir o Google) |
+| 3. E-mail vira botão | Operador entra todo dia com e-mail/CPF; esconder o formulário atrás de um botão custa 1 clique a mais. O atalho de 1 clique já existe: "Entrar como <último usuário>" | Conflita |
+| 4. Tirar o texto e a caixa | Cartão e saudação fazem parte da referência aprovada em 11/12 | Conflita |
+| 5. Arte de verdade e descer tudo | Desktop: já feito (painel com a rota curva). **Celular (≤767 px): pertinente**, ver 24a | Pertinente só no celular |
+| 6. Privacidade e termos continuam | Rodapé não tem o link. TPKLOG guarda CPF, CNH e telefone de motorista (LGPD) e vai ser vendido a outras transportadoras (termos de uso) | Pertinente, ver 24b |
+| 7. Etiqueta de último acesso | "Entrar como <último usuário> / último acesso neste computador" já existe. Falta só marcar o **método** | Pertinente pequeno, ver 24c |
+
+**24a. Login no celular, polegar embaixo.** Só dentro do `@media (max-width: 767px)` (regra do celular de 07/12: um código só, desktop não muda 1 pixel). O painel da marca vira faixa de arte no topo (cerca de 30% da altura, a mesma rota curva com as 4 paradas e o ponto andando, sem a frase de 44 px e sem as tags); o cartão desce e ocupa a parte de baixo, sem borda lateral, com o botão **Entrar** e "Entrar como <último usuário>" na metade de baixo da tela (zona do polegar), alvos de 48 px no mínimo (`tpklog-ux-motion`). Tudo cabe em 390×700 sem rolar com o teclado fechado; com o teclado aberto, o campo em foco fica visível (`scrollIntoView` no foco, sem pular a página). Se o protótipo do celular de 07/12 já define o login, ele vence este item.
+
+**24b. Link "Privacidade e termos".** No rodapé de 12 px, depois de "Versão NNNN": `Privacidade e termos`, abrindo uma página simples do próprio TPKLOG (mesmo visual, sem sistema de terceiros). **O Terminal não escreve o texto jurídico.** Sem texto aprovado pelo Marcelo (e, se ele quiser, pelo contador/advogado), o link não vai para produção. O Terminal só prepara o lugar e lista, em rascunho para o Marcelo, quais dados pessoais o TPKLOG guarda de fato (busca no código e nas coleções: CPF, CNH, telefone, foto de canhoto com GPS, localização do motorista) e onde ficam.
+
+**24c. Etiqueta "Último usado" no método.** Ao entrar, guardar no `localStorage`, junto do último usuário que já é guardado, só o método (`senha` ou `google`); nunca senha, token ou e-mail completo além do que já é guardado hoje. Na próxima vez, se o método foi Google, o botão "Entrar com Google" ganha um chip `Último usado` (chip do layout master: 12px/600, raio 999px, padding 3px 10px, fundo `--sf2`, sem `--acento`, regra do item 23) e o "Entrar como <usuário>" chama o Google em vez de pedir senha. "Lembrar neste computador" desmarcado = não guardar nada. Ao sair pelo menu "Trocar de usuário", apagar os dois.
+
+**Como conferir o item 24:** prints do login em 390×700 (claro e escuro), 1366×768 e 1920×1080; o desktop tem que bater pixel a pixel com `login.html` antes e depois (diferença zero fora do `@media`). Entrar pelo Google, sair, voltar: o chip aparece só no Google; entrar por senha: o chip some. `localStorage` não tem senha nem token. Link de privacidade ausente enquanto não houver texto aprovado.
+
+**Não adotar do reel:** botão Apple, formulário escondido atrás de botão, tirar o cartão, ilustração de banco de imagem (a arte do TPKLOG é a rota, que já é da marca).
+
 ## Regras
 
 - Cores e raios em CSS custom properties num único arquivo de tokens; nada de cor solta no meio do código.
