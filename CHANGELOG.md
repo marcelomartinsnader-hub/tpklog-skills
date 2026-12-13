@@ -1,10 +1,16 @@
 # Changelog
 
+## 2026-12-13 (reel @jorgedaweb Dg1CcgPszkw, login "sem cara de IA")
+- `tpklog-ui-visual`: item 24, placar dos 7 passos do reel contra o login aprovado do layout master (a referência vence). Já feito: sem abas, arte da marca no desktop, "Entrar como <último usuário>". Conflita/fora: Google e Apple primeiro, e-mail escondido atrás de botão, tirar o cartão. Pertinente: 24a login no celular com arte em cima e botões na zona do polegar (só no @media ≤767 px); 24b link "Privacidade e termos" no rodapé, só com texto aprovado pelo Marcelo; 24c chip "Último usado" no método de entrada (senha ou Google).
+
 ## 2026-12-12 (reels @pedrozanatta1 Dgn4ThJgSBx e @jorgedaweb Dg06bz9Mhxk, animações "pelo nome")
 - `tpklog-ux-motion`: nova Parte 4 com veredito de cada nome. Regra principal: o que o operador usa dezenas de vezes por dia (menu do botão direito, dropdowns, combos, filtros) abre na hora, sem animação. Entram: botão que afunda ao clicar, hover em até 120 ms, ícone que vira ✓ ao copiar/salvar, véu escuro atrás de modal. Conferir: cabeçalho da planilha fixo, dropdown com teclado, voltar ao topo só em lista longa. Fora: botão magnético, luz no cursor, cartão que inclina, cursor próprio, scroll reveal, efeito elástico.
 
 ## 2026-12-11 (reel @claudia.explica.ia DgnMVxMtLFo, "5 efeitos de site caro")
 - `tpklog-ux-motion`: nova Parte 3. Dos 5 efeitos, só a **view transition** entra (troca de aba do layout master e linha → detalhe de NF/carro/motorista, até 250 ms, API nativa, nunca em atualização ao vivo, fallback seco). Smooth scroll com inércia, texto por máscara, foto viva e scrollytelling ficam fora do app (sequestram a rolagem ou atrasam a leitura); os dois últimos guardados para uma futura página de venda.
+
+## 2026-12-11 (reel @falandocomdaniel Dgiuq90q6Sh, paleta 60-30-10)
+- `tpklog-ui-visual` item 23: regra 60-30-10 aplicada ao layout master. Acento do operador só na pílula ativa, um KPI herói, caixa marcada, iniciais e foco; nunca em gráfico ou barra de dado (achados em Faturas e Motoristas). Contraste medido das 3 cores: texto sobre o acento passa; formas vinho/petróleo no escuro (1,8:1) e lima sobre branco (1,2:1) falham, com correção. As 3 paletas do reel (advocacia, glamping, hamburgueria) não se aplicam.
 
 ## 2026-12-10 (cores)
 - `tpklog-ui-visual` item 22: âmbar descartado pelo dono; ficam 3 possibilidades para o `--acento` (lima atual, vinho, petróleo), com token `--on` para o texto sobre o destaque. Cada operador escolhe a cor (3 bolinhas ao lado do claro/escuro), salva na preferência dele.
