@@ -6,6 +6,9 @@
 ## 2026-12-11 (reel @claudia.explica.ia DgnMVxMtLFo, "5 efeitos de site caro")
 - `tpklog-ux-motion`: nova Parte 3. Dos 5 efeitos, só a **view transition** entra (troca de aba do layout master e linha → detalhe de NF/carro/motorista, até 250 ms, API nativa, nunca em atualização ao vivo, fallback seco). Smooth scroll com inércia, texto por máscara, foto viva e scrollytelling ficam fora do app (sequestram a rolagem ou atrasam a leitura); os dois últimos guardados para uma futura página de venda.
 
+## 2026-12-11 (reel @falandocomdaniel Dgiuq90q6Sh, paleta 60-30-10)
+- `tpklog-ui-visual` item 23: regra 60-30-10 aplicada ao layout master. Acento do operador só na pílula ativa, um KPI herói, caixa marcada, iniciais e foco; nunca em gráfico ou barra de dado (achados em Faturas e Motoristas). Contraste medido das 3 cores: texto sobre o acento passa; formas vinho/petróleo no escuro (1,8:1) e lima sobre branco (1,2:1) falham, com correção. As 3 paletas do reel (advocacia, glamping, hamburgueria) não se aplicam.
+
 ## 2026-12-10 (cores)
 - `tpklog-ui-visual` item 22: âmbar descartado pelo dono; ficam 3 possibilidades para o `--acento` (lima atual, vinho, petróleo), com token `--on` para o texto sobre o destaque. Cada operador escolhe a cor (3 bolinhas ao lado do claro/escuro), salva na preferência dele.
 
