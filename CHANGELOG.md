@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13 (reel @ricaaferreira Dg4qlprP92p, "9 repositórios de IA em alta")
+- `tpklog-kit-ia`: nova seção com veredito dos 9. Só o Claude-BugHunter entra, e sem instalar: 5 skills (idor, llm-ai, race-condition, business-logic, triage-validation) viram lista de ataques do piloto Strix, com foco em empresa A × B, injeção no Pedroca/bot, numeração de CT-e/NF em paralelo e acerto do motorista. ARTEX, CLI-Anything e MiniMind descartados; T3 Code e Superpowers já cobertos; webapp-testing (Anthropic Skills) opcional; last30days e Lemo-Opuscar só fora do app.
+
 ## 2026-12-13 (reel @jorgedaweb Dg1CcgPszkw, login "sem cara de IA")
 - `tpklog-ui-visual`: item 24, placar dos 7 passos do reel contra o login aprovado do layout master (a referência vence). Já feito: sem abas, arte da marca no desktop, "Entrar como <último usuário>". Conflita/fora: Google e Apple primeiro, e-mail escondido atrás de botão, tirar o cartão. Pertinente: 24a login no celular com arte em cima e botões na zona do polegar (só no @media ≤767 px); 24b link "Privacidade e termos" no rodapé, só com texto aprovado pelo Marcelo; 24c chip "Último usado" no método de entrada (senha ou Google).
 

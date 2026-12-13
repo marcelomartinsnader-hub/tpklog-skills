@@ -1,6 +1,6 @@
 ---
 name: tpklog-kit-ia
-description: Avaliar com segurança e, com aprovação, adotar no desenvolvimento do TPKLOG ferramentas de IA em alta no GitHub (superpowers, impeccable, mattpocock/skills, claude-mem, Strix, agent-skills). Use quando pedirem para melhorar o método de trabalho do Claude Code no TPKLOG, revisar o visual das telas ou instalar skills/plugins de terceiros.
+description: Avaliar com segurança e, com aprovação, adotar no desenvolvimento do TPKLOG ferramentas de IA em alta no GitHub (superpowers, impeccable, mattpocock/skills, claude-mem, Strix, Claude-BugHunter, agent-skills). Use quando pedirem para melhorar o método de trabalho do Claude Code no TPKLOG, revisar o visual das telas ou instalar skills/plugins de terceiros.
 ---
 
 # Kit de IA para desenvolver o TPKLOG: avaliar, pilotar e adotar
@@ -107,6 +107,34 @@ Olhar de SaaS: o TPKLOG é multiempresa e o dono quer vendê-lo a outras transpo
    - chaves e segredos expostos no front.
 5. Resultado em `docs/ia/AVALIACAO-SEGURANCA.md`: cada achado com gravidade, prova, arquivo:linha e correção proposta. **Não corrigir nada sem aprovação**; cada correção aprovada entra na fila do PLANO-SKILLS.md.
 6. Complemento sem IA, que deve existir de qualquer jeito: testes das regras do Firestore no emulador (`@firebase/rules-unit-testing`) provando que A não lê B. Isso vira teste fixo, roda sempre, e é o que dá para mostrar a um cliente novo.
+
+## Reel @ricaaferreira Dg4qlprP92p (2026-12-13): "9 repositórios de IA que mais cresceram no mês"
+
+Lista do GitHub Trending mensal (10/12/2026). Nomes conferidos no GitHub. Só um acrescenta algo ao TPKLOG: o **Claude-BugHunter**, como lista de ataques para o piloto de segurança do Strix (acima). Nada para instalar no Terminal 1.
+
+| Repositório | O que é | Veredito para o TPKLOG |
+|---|---|---|
+| T3 Code (`pingdotgg/t3code`) | Controlar Claude Code/Codex do celular | Já descartado (reel @inema.tds). Sem mudança |
+| ARTEX (`BaaRai/ARTEX`, AGPL-3.0) | Pentest autônomo com IA, auto-hospedado | **Descartar.** Mesmo papel do Strix, que já está no roteiro; licença AGPL; não rodar dois robôs de invasão |
+| Claude-BugHunter (`elementalsouls/Claude-BugHunter`, MIT + CC BY 4.0) | 85 skills de caça a falhas, tiradas de 681 relatos públicos | **Só ler 5 skills e usar como lista de ataques do piloto Strix.** Não instalar o plugin (85 skills disparam sozinhas por assunto, pede token do HackerOne, é ferramenta de ataque genérica). Ver roteiro abaixo |
+| Superpowers (`obra/superpowers`) | Planejar, testar e revisar | Já listado acima. Sem mudança |
+| Anthropic Skills (`anthropics/skills`, Apache 2.0) | Skills oficiais (docx, pdf, xlsx, skill-creator, webapp-testing…) | **Opcional:** `webapp-testing` (Playwright em Python) pode servir de base para os testes de tela do Terminal; o resto já existe no Claude ou não tem uso no app |
+| last30days (`mvanhorn/last30days-skill`) | Pesquisa de assunto em Reddit, X, YouTube etc. nos últimos 30 dias | Fora do app. Serve à fábrica de skill e ao canal/negócio de música, não ao código |
+| CLI-Anything (`HKUDS/CLI-Anything`) | Gera linha de comando para qualquer software, para agentes usarem | **Descartar.** O TPKLOG é código nosso; o Pedroca chama as funções direto |
+| Lemo-Opuscar (`lemomo-ai/lemo-opuscar`, MIT) | 99 estilos de vídeo feitos em código pelo Claude, sem modelo de vídeo | Fora do app. Pode servir a vídeo institucional e ao negócio de música com IA |
+| MiniMind (`jingyaogong/minimind`) | Treinar um modelo de 64 M parâmetros do zero em 2 h | **Descartar para o Pedroca.** Modelo de brinquedo, longe dos ~95% pretendidos. O plano de modelo próprio (gravar conversas + decisões por ~1 ano) segue: o caminho é ajustar um modelo aberto já pronto, não treinar do zero |
+
+### Roteiro do BugHunter (complemento do Strix; Fases 1 a 4 e roteiro do Strix valem)
+
+1. **Não instalar.** Clonar numa pasta fora do TPKLOG (`git clone --depth 1 https://github.com/elementalsouls/Claude-BugHunter`) e ler **só** estas 5 skills, como checklist:
+   - `skills/hunt-idor` → seções de multiempresa (`org_id`/`tenant_id` sem checagem, id da empresa vindo do corpo da chamada, acesso que continua depois de remover o usuário).
+   - `skills/hunt-llm-ai` → **Pedroca e bot do WhatsApp**: injeção indireta (texto escondido em NF, PDF, XML ou mensagem do motorista que o Pedroca lê), vazamento entre empresas pela ferramenta do Pedroca (o filtro de empresa tem que estar na função/consulta, nunca só no prompt), caderno de aprendizado envenenado.
+   - `skills/hunt-race-condition` → ações de uma vez só feitas em paralelo: **numeração de CT-e/NF** (dois faturamentos ao mesmo tempo não podem pegar o mesmo número), baixa de canhoto duplicada, PIN de emissão, duas pessoas mandando a mesma NF para carros diferentes. No Firestore: contador só por `runTransaction`.
+   - `skills/hunt-business-logic` → frete e acerto do motorista (teto de 30% de km, valores negativos, NF suspensa forçada pela chamada direta).
+   - `skills/triage-validation` → o "portão de prova": achado só vale com prova reproduzida duas vezes; "a IA disse algo estranho" não é falha.
+2. Transformar o que se aplica em casos de teste do cenário empresa A × empresa B do Strix (item 4 do roteiro dele) e nos testes fixos de regras do Firestore (item 6). Somente no emulador ou projeto de teste, **nunca produção**.
+3. Ignorar o resto do bundle (M365, Okta, VPN, SharePoint, web3, apps iOS/Android de terceiros, HackerOne): não é o nosso ambiente.
+4. Resultado vai junto com o do Strix em `docs/ia/AVALIACAO-SEGURANCA.md`, marcando a origem de cada caso (Strix ou BugHunter/<skill>). Nada corrigido sem aprovação.
 
 ## Descartados do reel @inema.tds (não avaliar sem pedido do usuário)
 
