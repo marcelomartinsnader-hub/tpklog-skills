@@ -1,6 +1,6 @@
 ---
 name: tpklog-ui-visual
-description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam). Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
+description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam), acabamento V63 aprovado (5 cores com sub-cor, fundo desfocado, cartões de vidro, degradê, letra Geist, pílula que desliza, números caça-níquel). Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
 ---
 
 # TPKLOG: padrão visual de painéis
@@ -89,6 +89,23 @@ O reel refaz, em 7 passos, a tela de login genérica que a IA entrega (abas Entr
 
 **Não adotar do reel:** botão Apple, formulário escondido atrás de botão, tirar o cartão, ilustração de banco de imagem (a arte do TPKLOG é a rota, que já é da marca).
 
+## Acabamento V63: efeitos, 5 cores, sub-cor e movimento (APROVADO pelo dono em 16/12/2026)
+
+Origem: reel @falandocomdaniel Dg2k2MLJYRy (violeta, 60-30-10) + reel @code.xr Dgj0ZD8tVR9 (V63) revisto rodando a 30 quadros/s em câmera lenta. Protótipo aprovado: `referencias/acabamento-v63/prototipo-movimento-e-cores.html` (abrir no Chrome, clicar no menu, nos filtros e nas cores) e vídeo `prototipo-movimento-v3.mp4`. **O que o dono quer são os efeitos, não uma cor nova:** "não se apegue à cor, se apegue aos efeitos", "mudar de patamar". Cor chapada e barra listrada foram reprovadas ("desenho 2D de 1970").
+
+**Este bloco vale acima dos itens 8, 9, 21 e 23 onde eles conflitarem** (só no painel web desktop; o app do motorista continua sem vidro e sem degradê pesado).
+
+| # | O quê | Como (CSS puro, sem dependência nova) | Prioridade |
+|---|---|---|---|
+| 25 | **5 cores do operador + sub-cor de cada uma** | Cor (10%, `--vi` + texto `--on`) e sub-cor (30%, `--sub`: escura no claro / clara no escuro; texto sobre ela `--subt`): Lima `#D4FF3A`/`#0B0D10` → sub `#3F5200` / `#C8E86A`; Vinho `#7A1C3A`/`#FFF` → `#5E1530` / `#E7A1B8`; Petróleo `#0E4A5A`/`#FFF` → `#0A3A47` / `#8FD3E3`; **Violeta** `#846FEB`/`#0B0D10` → `#3C1765` / `#B9AAF7`; **Coral** `#E85D26`/`#0B0D10` → azul-noite `#1F3A5F` / `#9CC3F0` (azul, para não confundir com âmbar/vermelho de status). Tom intermediário de série 2: `--mid: color-mix(in srgb, var(--vi) 62%, var(--sub))`. Todas as sub-cores passam 7:1 no fundo. Seletor com as 5 bolinhas (bolinha da sub-cor no canto) onde hoje estão as 3. | Alta |
+| 26 | **Sub-cor no lugar do preto** | Tudo que hoje é preto/cinza escuro de dado passa para a sub-cor: barras, gráficos, rosca, sparkline, barra de progresso, link de ação ("Montar rotas →"), botão principal e pílula do filtro segmentado. Barra empilhada: série 1 em `--sub`, série 2 em `--mid` (nunca listrado). Barras horizontais: degradê `--mid → --sub`. Vermelho/âmbar/verde **continuam só para status** (vencida, prejuízo, pior dia), de preferência como bolinha/etiqueta "pior dia" em cima da barra, não pintando a barra inteira. O que muda em cada uma das 9 telas: `referencias/acabamento-v63/PAGINA-POR-PAGINA-subcor.md`. | Alta |
+| 27 | **Acabamento: fundo, vidro, degradê, brilho, letra** | (a) **Fundo**: camada `body::before` fixa com 4 manchas `radial-gradient` grandes (tons quentes bege + `--vi` + `--sub`) e `filter: blur(70px)`; no escuro as mesmas manchas bem escuras. (b) **Cartões de vidro**: fundo `linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.40))`, `backdrop-filter: blur(22px) saturate(1.5)`, borda 1px `rgba(255,255,255,.65)`, brilho de 1px no topo (`inset 0 1px 0 rgba(255,255,255,.7)`), sombra longa e suave; raio 24 a 26 px. Escuro: branco 9% → 4%, borda 10%. (c) **Herói**: degradê 135° da cor (clara no canto de cima à esquerda, escura embaixo à direita) + reflexo de luz diagonal (`linear-gradient(105deg, rgba(255,255,255,.16), transparent 38%)`) + sombra colorida; anel de progresso branco que se desenha; botões pílula branca + contorno. (d) **Barras e botões**: degradê vertical (mais claro em cima), brilho de 1px no topo e sombra colorida embaixo; raio 14 px. (e) **Letra**: Geist (Google Fonts, gratuita) 600 nos títulos com `letter-spacing: -.025em`, números `tabular-nums`; uma palavra por tela em Instrument Serif itálica. (f) Ícones em círculo tingido da cor nos KPIs; chip de alta em verde suave (`↑ 27% vs média`). Medir FPS: se `backdrop-filter` pesar no PC do escritório, cair para o mesmo degradê sem blur (fallback já previsto). | Alta |
+| 28 | **Movimento medido de novo (corrige o item 21)** | (a) Pílula do menu: **um** elemento que desliza `translateY` em **~160 ms** `cubic-bezier(.2,.8,.2,1)`, sem passar do ponto (o item 21 dizia 380 ms com mola: errado). Mesmo efeito no filtro segmentado com `translateX` + `width`. (b) Troca de página: conteúdo velho desfoca e some (`opacity 0` + `blur(6px)`, **170 ms**); o novo entra em cascata, **70 ms** entre cartões, cada um **220 ms** de `blur(8px) translateY(8px) scale(.97)` para nítido. (c) Tags/chips pulam no lugar (`scale .6 → 1`, 380 ms, mola leve), 70 ms entre elas. (d) **Números caça-níquel**: cada dígito é uma coluna que gira várias voltas e para, um dígito depois do outro, da esquerda para a direita, 0,7 a 1,1 s; `aria-label` com o número inteiro. (e) Barras crescem de baixo (`scaleY`, 480 ms, leve passar do ponto), 80 ms entre elas; barras horizontais enchem da esquerda (520 ms); anel se desenha (900 ms). (f) Regras que não mudam: nada anima em atualização ao vivo (só em clique e na primeira carga da tela); a tela fica clicável na hora; `prefers-reduced-motion` = troca direta; só `transform`, `opacity` e `filter`. Medição completa: `referencias/acabamento-v63/MOVIMENTO-V63-medido-16DEZ.md`. | Alta |
+
+**Ordem de execução:** tokens (25) → fundo e vidro (27a, b) numa tela piloto (Busca / Operação de hoje) → herói, barras e letra (27c a f) → sub-cor nos gráficos da piloto (26) → movimento (28) → print e aprovação do dono → demais 8 telas na ordem do arquivo página por página.
+
+**Como conferir 25 a 28:** prints da tela piloto nas 5 cores × 2 modos, lado a lado com os prints do protótipo (`v3-*.png`); nenhum preto de dado sobrando (busca por `var(--ink)` em barra, gráfico e rosca); contraste do texto sobre `--sub` e sobre `--vi` acima de 4,5:1; gravação de tela do clique no menu medida no DevTools (Performance): pílula ≤ 180 ms, cascata 70 ms, nada animando quando o dado chega ao vivo; rolagem sem queda de FPS com CPU 4x lenta.
+
 ## Regras
 
 - Cores e raios em CSS custom properties num único arquivo de tokens; nada de cor solta no meio do código.
@@ -109,6 +126,6 @@ O reel refaz, em 7 passos, a tela de login genérica que a IA entrega (abas Entr
 
 ## Saída esperada
 
-1. Tabela com os itens (1 a 22, incluindo 2b) classificados (arquivo:linha quando "Já feito").
+1. Tabela com os itens (1 a 28, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.
