@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-16 (reels @falandocomdaniel Dg2k2MLJYRy e @code.xr Dgj0ZD8tVR9, acabamento V63 APROVADO)
+- `tpklog-ui-visual`: itens 25 a 28, aprovados pelo dono ("bora mudar de patamar"). 25: 5 cores do operador (lima, vinho, petróleo + violeta e coral) com sub-cor cada. 26: sub-cor no lugar do preto em barras, gráficos, rosca, links e botão principal; status continua vermelho/âmbar/verde. 27: acabamento do V63 (fundo desfocado quente, cartões de vidro, herói em degradê com reflexo, barras com brilho, letra Geist + uma palavra em serifa itálica). 28: movimento medido de novo a 30 quadros/s; corrige o item 21 (pílula ~160 ms sem mola; troca de página 170 ms + cascata 70 ms; números caça-níquel; barras crescendo). Valem acima dos itens 8, 9, 21 e 23 no painel desktop. Protótipo, vídeo, prints e página por página em `referencias/acabamento-v63/`.
+
 ## 2026-12-13 (reel @ricaaferreira Dg4qlprP92p, "9 repositórios de IA em alta")
 - `tpklog-kit-ia`: nova seção com veredito dos 9. Só o Claude-BugHunter entra, e sem instalar: 5 skills (idor, llm-ai, race-condition, business-logic, triage-validation) viram lista de ataques do piloto Strix, com foco em empresa A × B, injeção no Pedroca/bot, numeração de CT-e/NF em paralelo e acerto do motorista. ARTEX, CLI-Anything e MiniMind descartados; T3 Code e Superpowers já cobertos; webapp-testing (Anthropic Skills) opcional; last30days e Lemo-Opuscar só fora do app.
 
