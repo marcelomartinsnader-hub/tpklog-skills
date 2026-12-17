@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 (post @advocacia100x DgF_M24gk88, "Vade Mecum da Reforma Tributária para IA")
+- Skill nova `tpklog-fiscal-fonte`: acervo em `docs/fiscal/normas/` com ~11 normas que tocam o TPKLOG (EC 132, LC 214 compilada, LCs 227/235, regulamentos da CBS e do IBS, LC 123, NTs do CT-e 2026.004/005, tabela cClassTrib, NFS-e Nacional, MDF-e, RICMS/MG), baixadas da fonte oficial com URL, data e sha256. Toda constante fiscal ganha comentário `Fonte:`; trava em teste. Fase 1 só levanta. Pacote pago do post é opcional, fica fora do repo e serve só para conferir se faltou norma.
+
 ## 2026-12-17 (pedido do dono: o rosa volta)
 - `tpklog-ui-visual` item 25: 6ª cor do operador, **rosa** `#FF5CA8` (texto escuro), sub-cor amora `#5A1048` no claro e `#FFB3D6` no escuro. O vinho continua. Seletor com 6 bolinhas; conferir 6 cores × 2 modos.
 
