@@ -18,6 +18,7 @@ Cada skill fica em `skills/<nome>/SKILL.md` e pode ser copiada direto para `.cla
 | `tpklog-superficie-exposta` | O que do TPKLOG está aberto para a internet (Cloud Run, Hosting, Storage, regras, domínios, PC do escritório), só leitura |
 | `tpklog-engenharia-real` | Diagnóstico com prova antes de todo conserto (circuito vermelho, hipóteses, teste de regressão), glossário do negócio e decisões do dono, dois terminais em paralelo com git worktree |
 | `tpklog-roteirizador-ia` | Roteirizador automático: diretrizes por texto/voz viram regras (Claude), montador determinístico com rotas e corredores, rascunho no quadro, aprendizado com os ajustes do operador |
+| `tpklog-fiscal-fonte` | Acervo local das normas da reforma e dos documentos fiscais (CT-e, NFS-e, MDF-e, Simples): toda regra fiscal do código cita norma e artigo de um arquivo oficial, nunca da memória da IA; interpretação é do contador |
 
 ## Como instalar (no terminal, dentro do projeto TPKLOG)
 
