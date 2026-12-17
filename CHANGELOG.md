@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 (pedido do dono: "quero ver o que eu clicar")
+- `tpklog-ui-visual` item 29: todo clique em gráfico, KPI ou linha abre exatamente o recorte clicado (mês, série, fornecedor, carro), com o recorte no título do popup. Veio do defeito do Painel financeiro (barra do mês abria o total de todos os tempos).
+
 ## 2026-12-17 (pedido do dono: o rosa volta)
 - `tpklog-ui-visual` item 25: 6ª cor do operador, **rosa** `#FF5CA8` (texto escuro), sub-cor amora `#5A1048` no claro e `#FFB3D6` no escuro. O vinho continua. Seletor com 6 bolinhas; conferir 6 cores × 2 modos.
 
