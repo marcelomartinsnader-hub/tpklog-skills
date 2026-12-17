@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 (pedido do dono: o rosa volta)
+- `tpklog-ui-visual` item 25: 6ª cor do operador, **rosa** `#FF5CA8` (texto escuro), sub-cor amora `#5A1048` no claro e `#FFB3D6` no escuro. O vinho continua. Seletor com 6 bolinhas; conferir 6 cores × 2 modos.
+
 ## 2026-12-16 (reels @falandocomdaniel Dg2k2MLJYRy e @code.xr Dgj0ZD8tVR9, acabamento V63 APROVADO)
 - `tpklog-ui-visual`: itens 25 a 28, aprovados pelo dono ("bora mudar de patamar"). 25: 5 cores do operador (lima, vinho, petróleo + violeta e coral) com sub-cor cada. 26: sub-cor no lugar do preto em barras, gráficos, rosca, links e botão principal; status continua vermelho/âmbar/verde. 27: acabamento do V63 (fundo desfocado quente, cartões de vidro, herói em degradê com reflexo, barras com brilho, letra Geist + uma palavra em serifa itálica). 28: movimento medido de novo a 30 quadros/s; corrige o item 21 (pílula ~160 ms sem mola; troca de página 170 ms + cascata 70 ms; números caça-níquel; barras crescendo). Valem acima dos itens 8, 9, 21 e 23 no painel desktop. Protótipo, vídeo, prints e página por página em `referencias/acabamento-v63/`.
 
