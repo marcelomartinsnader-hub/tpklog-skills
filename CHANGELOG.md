@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-18 (reel @josecarlosamorim.ai Dg8KOA3Obme, "bonito é conta")
+- `tpklog-ui-visual` item 30: proporção calculada. Altura vira token e o raio sai dela (`altura/2`, nunca `999px`, corrige o item 20); ícone no centro da ponta redonda (`(altura − ícone)/2`); texto compensa a área que a curva come (`+ 0,215 × raio`); cada ponta calcula o que precisa; raio de dentro = raio de fora − espaço. Medido na v3994: 48 raios diferentes e 197 combinações de padding. Aplica junto com os tokens e a tela piloto do acabamento V63, nunca numa varredura só.
+
 ## 2026-12-18 (reel @augdayrell DhBhTwaBWTM, Nubank para IAs)
 - Nova skill `tpklog-agentes-ia`: ligar o `consultas-tpk.js` (já existe, só leitura) a um servidor MCP no desenho do Nubank: escopo pela raiz do CNPJ no servidor, ação só como rascunho aprovado com PIN, painel de acessos com revogar, toda chamada em `tpk_auditoria`. Integração bancária (Sicoob/Santander por API) não muda.
 
