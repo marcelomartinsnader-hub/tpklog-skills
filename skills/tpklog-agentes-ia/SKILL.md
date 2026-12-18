@@ -10,6 +10,11 @@ ao Claude/ChatGPT por MCP. A tese do reel: **quando o dado chega direto pela IA,
 função.** Para quem vai vender o TPKLOG como licença, isso é risco (cliente pergunta à IA dele, não abre o portal) e oportunidade
 (o TPKLOG ser a fonte que a IA do cliente consulta).
 
+A fala inteira (transcrita em 18/12) aponta três apostas: **(1) soluções feitas para agentes como clientes**, (2) soluções locais
+e de hardware, (3) serviços. E faz a própria ressalva: ainda há empresa faturando milhões numa planilha, a adoção é lenta porque
+trocar o que funciona custa caro, e essa demora é a janela de quem começa antes. Para o TPKLOG: a aposta 1 é esta skill; a 2 já
+existe em parte (coletor/PDA, celular do motorista, fila no aparelho); a 3 é a própria TPK, que vende transporte e usa o sistema.
+
 O Nubank entrega um **desenho pronto e testado com 100 milhões de clientes** que casa com as regras do CLAUDE.md:
 
 | Nubank para IAs | Regra equivalente no TPKLOG |
