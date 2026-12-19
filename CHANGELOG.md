@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-19 (reel @funcional_empresarial DhGoXLkTBDC, crédito presumido do autônomo)
+- Nova skill `tpklog-credito-presumido-tac`: Portaria Conjunta MF/CGIBS 16/2026 fixou para 2027 CBS 4,48 % e IBS 0,054 % de crédito presumido no frete pago a TAC pessoa física não contribuinte ou MEI. Fase 1 só mede (donos por enquadramento, frete pago em 2026, crédito simulado) e leva 6 perguntas ao contador; fase 2 cria o enquadramento no cadastro de proprietário, a função única da fórmula, colunas custo bruto/crédito/líquido no acerto e o relatório mensal ao contador. Sem prova (enquadramento, documento, baixa no extrato) não há crédito.
+
 ## 2026-12-18 (reel @augdayrell DhBhTwaBWTM, Nubank para IAs)
 - Nova skill `tpklog-agentes-ia`: ligar o `consultas-tpk.js` (já existe, só leitura) a um servidor MCP no desenho do Nubank: escopo pela raiz do CNPJ no servidor, ação só como rascunho aprovado com PIN, painel de acessos com revogar, toda chamada em `tpk_auditoria`. Integração bancária (Sicoob/Santander por API) não muda.
 

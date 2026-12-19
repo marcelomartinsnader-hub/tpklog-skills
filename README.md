@@ -19,6 +19,7 @@ Cada skill fica em `skills/<nome>/SKILL.md` e pode ser copiada direto para `.cla
 | `tpklog-engenharia-real` | Diagnóstico com prova antes de todo conserto (circuito vermelho, hipóteses, teste de regressão), glossário do negócio e decisões do dono, dois terminais em paralelo com git worktree |
 | `tpklog-roteirizador-ia` | Roteirizador automático: diretrizes por texto/voz viram regras (Claude), montador determinístico com rotas e corredores, rascunho no quadro, aprendizado com os ajustes do operador |
 | `tpklog-agentes-ia` | TPKLOG para IAs: servidor MCP no modelo "Nubank para IAs" (consulta com escopo por empresa, ação só preparada e aprovada no app, acesso revogável e auditado) |
+| `tpklog-credito-presumido-tac` | Crédito presumido de CBS/IBS no frete pago a autônomo TAC/MEI em 2027 (4,48 % e 0,054 %, fórmula valor × C ÷ (1 + C)): enquadramento do dono, prova de pagamento, margem líquida e relatório ao contador |
 
 ## Como instalar (no terminal, dentro do projeto TPKLOG)
 
