@@ -3,11 +3,20 @@
 ## 2026-12-20 (reel @jorgedaweb DhG-U0sSdcj, painel "que a IA fez")
 - `tpklog-ui-visual`: item 32, checklist de revisão de tela antes do print ao dono. Novo: 32b um número, um lugar por tela (sai a fileira de KPI que repete o herói; a saudação com pendências clicáveis do item 10 fica); 32c ações principais no topo e todo botão que gera algo diz o recorte antes do clique ("Gerar relatório · Novembro/26"). Viram conferência do que já existia: 32a espaços iguais (item 30f) e 32d sem neon, cor só por token (itens 23 e 27e). Fora: menu em cima no lugar da sidebar, degradê laranja como regra, logos de cartão.
 
+## 2026-12-20 (reel @logistica.code DhLHnwLDrFI, Torre de Controle de armazém)
+- `tpklog-ui-visual` item 31: na Torre e no Telão, curva do dia "previsto × realizado" das entregas (previsto pelo ritmo medido, nunca meta digitada) e cartão "Em risco" que abre só a lista. O resto do reel (Modo TV, claro/escuro, cores, KPIs) o TPKLOG já tem; a barra de WMS não se aplica.
+
 ## 2026-12-19 (reel @funcional_empresarial DhGoXLkTBDC, crédito presumido do autônomo)
 - Nova skill `tpklog-credito-presumido-tac`: Portaria Conjunta MF/CGIBS 16/2026 fixou para 2027 CBS 4,48 % e IBS 0,054 % de crédito presumido no frete pago a TAC pessoa física não contribuinte ou MEI. Fase 1 só mede (donos por enquadramento, frete pago em 2026, crédito simulado) e leva 6 perguntas ao contador; fase 2 cria o enquadramento no cadastro de proprietário, a função única da fórmula, colunas custo bruto/crédito/líquido no acerto e o relatório mensal ao contador. Sem prova (enquadramento, documento, baixa no extrato) não há crédito.
 
+## 2026-12-18 (reel @josecarlosamorim.ai Dg8KOA3Obme, "bonito é conta")
+- `tpklog-ui-visual` item 30: proporção calculada. Altura vira token e o raio sai dela (`altura/2`, nunca `999px`, corrige o item 20); ícone no centro da ponta redonda (`(altura − ícone)/2`); texto compensa a área que a curva come (`+ 0,215 × raio`); cada ponta calcula o que precisa; raio de dentro = raio de fora − espaço. Medido na v3994: 48 raios diferentes e 197 combinações de padding. Aplica junto com os tokens e a tela piloto do acabamento V63, nunca numa varredura só.
+
 ## 2026-12-18 (reel @augdayrell DhBhTwaBWTM, Nubank para IAs)
 - Nova skill `tpklog-agentes-ia`: ligar o `consultas-tpk.js` (já existe, só leitura) a um servidor MCP no desenho do Nubank: escopo pela raiz do CNPJ no servidor, ação só como rascunho aprovado com PIN, painel de acessos com revogar, toda chamada em `tpk_auditoria`. Integração bancária (Sicoob/Santander por API) não muda.
+
+## 2026-12-17 (pedido do dono: "quero ver o que eu clicar")
+- `tpklog-ui-visual` item 29: todo clique em gráfico, KPI ou linha abre exatamente o recorte clicado (mês, série, fornecedor, carro), com o recorte no título do popup. Veio do defeito do Painel financeiro (barra do mês abria o total de todos os tempos).
 
 ## 2026-12-17 (pedido do dono: o rosa volta)
 - `tpklog-ui-visual` item 25: 6ª cor do operador, **rosa** `#FF5CA8` (texto escuro), sub-cor amora `#5A1048` no claro e `#FFB3D6` no escuro. O vinho continua. Seletor com 6 bolinhas; conferir 6 cores × 2 modos.
@@ -79,6 +88,7 @@
 ## 2026-11-23 (aprendizado validado no TPKLOG · v3620)
 - `tpklog-padrao-base`: 1º aprendizado validado — prazo em toda chamada de rede em uma peça só (front) + prazo por fetch no backend, com o prazo do cliente sempre maior que o do servidor nas operações fiscais; teste que varre o backend. Item 1 da avaliação de 23/11, aprovado pelo dono e publicado.
 - Avaliação completa das skills contra o TPKLOG real (arquivo:linha, 4 classificações) feita no projeto; as skills instaladas lá foram adaptadas à stack (JS puro + Firebase).
+
 ## 2026-11-23 (reel @matheusgomes DgBXEBeMEu7, transcrito)
 - Nova skill `tpklog-autopilot`: comando `/autopilot` com fluxo padronizado de 10 etapas; merge na main com aprovação por padrão.
 - `tpklog-harness-ia` aponta para o `/autopilot`.
