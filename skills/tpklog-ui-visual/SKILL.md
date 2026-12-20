@@ -89,6 +89,23 @@ O reel refaz, em 7 passos, a tela de login genérica que a IA entrega (abas Entr
 
 **Não adotar do reel:** botão Apple, formulário escondido atrás de botão, tirar o cartão, ilustração de banco de imagem (a arte do TPKLOG é a rota, que já é da marca).
 
+## Item 32: revisão de "painel que a IA fez" (reel @jorgedaweb DhG-U0sSdcj, 20/12/2026)
+
+O reel pega um painel financeiro gerado por IA (fundo azul neon, faixa "Bem-vindo de volta", espaços de 32 px num bloco e 8 px no outro, fileira de cartões repetindo números) e arruma em 10 passos, falados em 46 s. Para o TPKLOG, **quatro passos viram checklist de revisão de qualquer tela nova ou redesenhada** (antes do print para o dono). O resto é gosto do autor ou app de finanças pessoais.
+
+| # | Passo do reel | Tradução para o TPKLOG | Veredito |
+|---|---|---|---|
+| 32a | "Por que aqui tem 32 px e ali 8? Deixa tudo igual" | Já é o item 30f (espaço em múltiplos de `--passo`). Entra no checklist: medir no DevTools o respiro de cada cartão da tela e a distância entre cartões; **dois valores diferentes para o mesmo papel = defeito**. | Já coberto, vira conferência |
+| 32b | "Essa fileira inteira pode sumir: o saldo já aparece embaixo" | **Um número, um lugar por tela.** Se o mesmo valor (ex.: faturado do mês, NFs em rota) aparece no herói E numa fileira de KPI E no título do gráfico, fica no lugar onde ele é mais útil e sai dos outros. Faixa decorativa sem informação também sai. ⚠️ Não confundir com o item 10: a saudação do TPKLOG traz "o que precisa da sua atenção hoje" com contagens clicáveis, isso é ação e **fica**. | Pertinente |
+| 32c | "Botões importantes pra cima; passar o mouse em Criar relatório já mostra o mês" | As 1 a 3 ações mais usadas da tela ficam no topo, à direita do título; as outras no menu ⋮ (item 13). Todo botão que gera algo (relatório, PDF, exportação, cobrança) diz **o recorte** antes do clique: no rótulo ou no `title` ("Gerar relatório · Novembro/26 · DANONE"), lido do filtro atual, a mesma régua do item 29 ao contrário. Botão que não sabe o recorte não afirma (regra 10 do app). | Pertinente |
+| 32d | "Tira o azul neon, letras mais simples, uma cor de volta" | Já é o item 23 (60-30-10) + 27e (Geist). Checklist: nenhum brilho/neon (`text-shadow`/`box-shadow` colorido) fora do herói, nenhuma cor fora dos tokens. | Já coberto, vira conferência |
+| — | Degradê laranja no herói | Já existe no 27c com a cor do operador. Laranja não vira regra. | Já feito |
+| — | Tirar a barra lateral e pôr o menu em cima | Conflita com o item 6 e com a referência do layout master (sidebar com seções e badges). | Não adotar |
+| — | Cartões empilhados com logos de banco | App de finanças pessoais. No máximo, mais adiante, a sigla/logo do banco (Sicoob, Caixa, Santander) na conciliação de extrato, só se o dono pedir. | Não adotar agora |
+| — | "Mais detalhe no gráfico" | Eixo com valores e tooltip já estão nos itens 7 e 29. | Já coberto |
+
+**Como conferir o item 32 (por tela, antes de mandar print ao dono):** (1) lista dos respiros medidos, todos múltiplos de `--passo` e iguais por papel; (2) lista dos números da tela com o lugar de cada um, nenhum repetido; (3) as ações do topo com o rótulo/`title` mostrando o recorte, conferido trocando o filtro (o texto muda junto); (4) busca por `text-shadow`, `box-shadow` com cor e hexadecimal solto no CSS da tela, zero fora dos tokens e do herói.
+
 ## Acabamento V63: efeitos, 6 cores, sub-cor e movimento (APROVADO pelo dono em 16/12/2026)
 
 Origem: reel @falandocomdaniel Dg2k2MLJYRy (violeta, 60-30-10) + reel @code.xr Dgj0ZD8tVR9 (V63) revisto rodando a 30 quadros/s em câmera lenta. Protótipo aprovado: `referencias/acabamento-v63/prototipo-movimento-e-cores.html` (abrir no Chrome, clicar no menu, nos filtros e nas cores) e vídeo `prototipo-movimento-v3.mp4`. **O que o dono quer são os efeitos, não uma cor nova:** "não se apegue à cor, se apegue aos efeitos", "mudar de patamar". Cor chapada e barra listrada foram reprovadas ("desenho 2D de 1970").

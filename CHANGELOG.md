@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (reel @jorgedaweb DhG-U0sSdcj, painel "que a IA fez")
+- `tpklog-ui-visual`: item 32, checklist de revisão de tela antes do print ao dono. Novo: 32b um número, um lugar por tela (sai a fileira de KPI que repete o herói; a saudação com pendências clicáveis do item 10 fica); 32c ações principais no topo e todo botão que gera algo diz o recorte antes do clique ("Gerar relatório · Novembro/26"). Viram conferência do que já existia: 32a espaços iguais (item 30f) e 32d sem neon, cor só por token (itens 23 e 27e). Fora: menu em cima no lugar da sidebar, degradê laranja como regra, logos de cartão.
+
 ## 2026-12-19 (reel @funcional_empresarial DhGoXLkTBDC, crédito presumido do autônomo)
 - Nova skill `tpklog-credito-presumido-tac`: Portaria Conjunta MF/CGIBS 16/2026 fixou para 2027 CBS 4,48 % e IBS 0,054 % de crédito presumido no frete pago a TAC pessoa física não contribuinte ou MEI. Fase 1 só mede (donos por enquadramento, frete pago em 2026, crédito simulado) e leva 6 perguntas ao contador; fase 2 cria o enquadramento no cadastro de proprietário, a função única da fórmula, colunas custo bruto/crédito/líquido no acerto e o relatório mensal ao contador. Sem prova (enquadramento, documento, baixa no extrato) não há crédito.
 
