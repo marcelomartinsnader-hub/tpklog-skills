@@ -89,6 +89,7 @@ O reel refaz, em 7 passos, a tela de login genérica que a IA entrega (abas Entr
 
 **Não adotar do reel:** botão Apple, formulário escondido atrás de botão, tirar o cartão, ilustração de banco de imagem (a arte do TPKLOG é a rota, que já é da marca).
 
+<<<<<<< HEAD
 ## Item 32: revisão de "painel que a IA fez" (reel @jorgedaweb DhG-U0sSdcj, 20/12/2026)
 
 O reel pega um painel financeiro gerado por IA (fundo azul neon, faixa "Bem-vindo de volta", espaços de 32 px num bloco e 8 px no outro, fileira de cartões repetindo números) e arruma em 10 passos, falados em 46 s. Para o TPKLOG, **quatro passos viram checklist de revisão de qualquer tela nova ou redesenhada** (antes do print para o dono). O resto é gosto do autor ou app de finanças pessoais.
@@ -105,6 +106,25 @@ O reel pega um painel financeiro gerado por IA (fundo azul neon, faixa "Bem-vind
 | — | "Mais detalhe no gráfico" | Eixo com valores e tooltip já estão nos itens 7 e 29. | Já coberto |
 
 **Como conferir o item 32 (por tela, antes de mandar print ao dono):** (1) lista dos respiros medidos, todos múltiplos de `--passo` e iguais por papel; (2) lista dos números da tela com o lugar de cada um, nenhum repetido; (3) as ações do topo com o rótulo/`title` mostrando o recorte, conferido trocando o filtro (o texto muda junto); (4) busca por `text-shadow`, `box-shadow` com cor e hexadecimal solto no CSS da tela, zero fora dos tokens e do herói.
+=======
+## Item 31: Torre com "previsto × realizado do dia" e "em risco" num clique (reel @logistica.code DhLHnwLDrFI, 20/12/2026)
+
+Origem: demonstração de uma "Torre de Controle" de armazém (dados fictícios, voz de IA, oferta de venda por Direct). Mostra 8 cartões de número do dia, a curva **expedição acumulada: planejado × realizado (hoje)** hora a hora, um clique que abre só a lista de **pedidos em risco / atrasados** ("2 vencem em 1 h · 2 atrasados"), **Modo TV**, claro/escuro e cores por operação.
+
+**O que o TPKLOG já tem (não refazer):** Torre de Controle com carros, paradas e previsão por rota (`app.js`, régua "média dos intervalos entre as entregas de hoje × o que falta"); login **Telão** só-leitura que abre só a Torre e baixa só o que ela precisa (`papelTelao`, `TELAO_LOAD_SHARD_KEYS`, v2248) e o **modo telão** de letra grande do coletor (v1983/v2969); 6 cores × claro/escuro (itens 25 a 28); clique abre só o recorte clicado (item 29); cartões de KPI (itens 2, 10 e 12).
+
+**O que é novo e vale (Pertinente, aba Torre e Telão):**
+
+- **31a. Curva do dia "previsto × realizado" das entregas.** Um gráfico de linha na Torre (e no Telão), do início da operação até agora: **realizado** = paradas com desfecho de entrega, acumuladas por hora, pela hora gravada no evento (regra 18: derivado dos eventos, uma função só); **previsto** = a mesma frota, com a saída de cada carro e o **ritmo medido** que a Torre já usa (nunca uma meta digitada). Linha prevista tracejada, realizada cheia com a sub-cor (item 26), sem `--acento` no dado (item 23). Rótulo de cada linha escrito, e hora no eixo (regra 19). Carro sem saída ou sem ritmo medido fica **fora da previsão e contado** embaixo ("3 carros sem previsão"), nunca entra como zero (regras 10 e 24).
+- **31b. Cartão "Em risco" que abre a lista.** Um número só: paradas que, pela previsão de 31a, chegam **depois** do horário que o cliente aceita (janela de recebimento do cadastro) ou carros parados há mais de X minutos fora de parada; legenda "N vencem na próxima hora · N já passaram". O clique abre **só essa lista** (item 29), com NF, cliente, carro, motorista e o motivo de estar em risco. Sem janela de recebimento cadastrada, a parada não está "em risco": está "sem janela" e é contada à parte.
+- **31c. Telão com os dois.** O login Telão ganha 31a e 31b no topo, letra grande, sem nenhum campo e sem gravar nada (`PAPEIS_QUE_SO_OBSERVAM`), e continua lendo só os pedaços da Torre (não baixa NF inteira, regra 36). Atualiza com o pulso que a Torre já tem; nada anima quando o dado chega ao vivo (item 28).
+
+**Não adotar do reel:** a barra lateral de WMS (recebimento, armazenagem, ocupação, inventário: o TPKLOG não é armazém de estoque), "acuracidade de inventário" e "ocupação do armazém" como KPI, o "simular operação ao vivo", e o código ou o pacote que o autor vende pelo Direct (terceiro, não auditado).
+
+**Antes de codar, medir (regras 5 e 37):** quantas paradas de hoje têm hora de entrega gravada no evento; quantas rotas de hoje têm saída do carro e ritmo medido; quantos clientes têm janela de recebimento no cadastro. Se a janela não existir na maioria, 31b sai primeiro só com "carro parado" e "previsão passou do fim do expediente", e a falta da janela vai para o dono como pendência contada.
+
+**Como conferir o item 31:** abrir a Torre num dia com rotas na rua (Playwright, login de teste, só leitura) e comparar: a soma do realizado no último ponto da curva = o total "entregue" dos cartões da Torre no mesmo minuto; o previsto no fim do dia = paradas programadas com previsão; os "sem previsão" somados batem com o total de paradas. Clicar em "Em risco" abre exatamente as N linhas do número. Abrir o Telão: nenhuma gravação no console (`[save] papel TELÃO: nada a gravar`) e nenhuma leitura de `invoices` inteiro na aba Rede.
+>>>>>>> origin/claude/project-thread-vbxfr0
 
 ## Acabamento V63: efeitos, 6 cores, sub-cor e movimento (APROVADO pelo dono em 16/12/2026)
 
