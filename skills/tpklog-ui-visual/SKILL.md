@@ -1,6 +1,6 @@
 ---
 name: tpklog-ui-visual
-description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam), acabamento V63 aprovado (6 cores com sub-cor, fundo desfocado, cartões de vidro, degradê, letra Geist, pílula que desliza, números caça-níquel). Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
+description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam), acabamento V63 aprovado (6 cores com sub-cor, fundo desfocado, cartões de vidro, degradê, letra Geist, pílula que desliza, números caça-níquel), proporção calculada (raio e espaço saem da altura). Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
 ---
 
 # TPKLOG: padrão visual de painéis
@@ -124,6 +124,29 @@ Origem: reel @falandocomdaniel Dg2k2MLJYRy (violeta, 60-30-10) + reel @code.xr D
 
 **Como conferir 25 a 29:** prints da tela piloto nas 6 cores × 2 modos, lado a lado com os prints do protótipo (`v3-*.png`); nenhum preto de dado sobrando (busca por `var(--ink)` em barra, gráfico e rosca); contraste do texto sobre `--sub` e sobre `--vi` acima de 4,5:1; gravação de tela do clique no menu medida no DevTools (Performance): pílula ≤ 180 ms, cascata 70 ms, nada animando quando o dado chega ao vivo; rolagem sem queda de FPS com CPU 4x lenta.
 
+## Item 30: proporção calculada, "bonito é conta" (reel @josecarlosamorim.ai Dg8KOA3Obme, 18/12/2026)
+
+Origem: o autor mostra que o botão em pílula que o Claude costuma escrever (`padding: .5em 1em; border-radius: 999px`) parece certo, mas erra: o ícone fica fora do centro da ponta redonda e a curva "come" os cantos, então o texto parece a 12 px da borda em vez de 16. Um erro de 1,6 a 4 px por peça; com muitas peças na tela o olho sente que algo está errado sem saber o quê. A saída dele: **o raio sai da altura, o espaço sai do raio, e cada ponta calcula o que precisa.**
+
+Medido no TPKLOG (código do GitHub, v3994, 18/12): **48 valores diferentes de `border-radius`** nos CSS, ~1.160 escritos à mão e só 48 por `var()`; mais **764** `border-radius` dentro do `app.js`/`index.html`; **197 combinações diferentes de `padding`** só no `styles.css`. Os tokens `--r-sm/--r/--r-lg/--r-pill` existem (styles.css ~6505), mas quase ninguém usa. É exatamente o "cada peça erra um pouquinho" do reel.
+
+| # | Regra | Como fazer no TPKLOG (CSS puro, sem build) |
+|---|---|---|
+| 30a | **Altura é o token; o raio sai dela.** | Poucas alturas de controle em tokens (`--h-sm: 32px; --h: 40px; --h-lg: 44px`; motorista/PDA `--h-toque: 48px`). Pílula: `border-radius: calc(var(--h) / 2)`, **nunca `999px`** (com 999 não dá para fazer a conta das linhas abaixo). Corrige o item 20, que mandava `999px`. |
+| 30b | **Ícone no centro da ponta redonda.** | O centro da curva fica a `r` da borda. Ícone de tamanho `--ic` na ponta: `padding-inline-start: calc((var(--h) - var(--ic)) / 2)`, o que dá o mesmo espaço em cima, embaixo e do lado (ex.: 40 px de altura, ícone 24 → 8 px em volta). |
+| 30c | **Texto compensa a área que a curva come.** | Área comida por canto = `r² × (1 − π/4)`; espalhada pela altura dá uma faixa de `r × (1 − π/4) ≈ 0,215 × r`. Na ponta com texto: `padding-inline: calc(var(--pad-txt) + var(--h) / 2 * 0.2146)` (40 px → +4,3 px; o texto *parece* a 16 px). |
+| 30d | **Cada ponta decide sozinha.** | Ícone na frente, atrás ou nenhum: a ponta com ícone usa 30b, a ponta com texto usa 30c. Classe `.com-icone-ini` / `.com-icone-fim` (não depender de `:has()` enquanto o navegador do PDA não for conferido). Assim o mesmo componente fica certo nas três formas. |
+| 30e | **Raio de dentro = raio de fora − espaço entre eles.** | Peça dentro de cartão (barra, botão, chip, imagem): `border-radius: calc(var(--r-cartao) - var(--pad-cartao))`, mínimo 4 px. Cartão 24 com respiro 12 → peça de dentro 12, não os 14 fixos do item 27d. |
+| 30f | **Espaço sai do raio, não de número solto.** | Respiro interno do cartão e distância entre peças em múltiplos de um passo só (`--passo: 4px`), escolhidos a partir do raio (cartão raio 24 → respiro 12 ou 16). Nada de `padding: 13px 17px`. |
+
+**Como aplicar sem quebrar a operação:** não é varredura das ~1.900 ocorrências de uma vez. Entra junto com os tokens do item 25 e com a tela piloto do acabamento V63: primeiro os componentes base (botão pílula, chip/tag, filtro segmentado, cartão, campo), depois cada aba que o acabamento for espalhando passa a usar só esses componentes. Regra 4 do CLAUDE.md: ao trocar um componente, `grep` dos raios literais daquela tela.
+
+**Como conferir o item 30:**
+- Script de medição (só leitura): quantos valores distintos de `border-radius` e de `padding` existem antes e depois de cada aba (meta: só os tokens). Número entra no relatório da versão.
+- No navegador, num botão com ícone: medir no DevTools a distância do ícone até o topo, base e borda; as três iguais (±0,5 px).
+- Print em 200% dos botões pílula com ícone na frente, atrás e sem ícone, lado a lado com o antes.
+- App do motorista e PDA: mesma conta com `--h-toque`; nenhum alvo de toque menor que 48 px.
+
 ## Regras
 
 - Cores e raios em CSS custom properties num único arquivo de tokens; nada de cor solta no meio do código.
@@ -144,6 +167,6 @@ Origem: reel @falandocomdaniel Dg2k2MLJYRy (violeta, 60-30-10) + reel @code.xr D
 
 ## Saída esperada
 
-1. Tabela com os itens (1 a 28, incluindo 2b) classificados (arquivo:linha quando "Já feito").
+1. Tabela com os itens (1 a 30, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.
