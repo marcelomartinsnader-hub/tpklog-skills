@@ -9,6 +9,9 @@
 ## 2026-12-18 (reel @augdayrell DhBhTwaBWTM, Nubank para IAs)
 - Nova skill `tpklog-agentes-ia`: ligar o `consultas-tpk.js` (já existe, só leitura) a um servidor MCP no desenho do Nubank: escopo pela raiz do CNPJ no servidor, ação só como rascunho aprovado com PIN, painel de acessos com revogar, toda chamada em `tpk_auditoria`. Integração bancária (Sicoob/Santander por API) não muda.
 
+## 2026-12-17 (pedido do dono: "quero ver o que eu clicar")
+- `tpklog-ui-visual` item 29: todo clique em gráfico, KPI ou linha abre exatamente o recorte clicado (mês, série, fornecedor, carro), com o recorte no título do popup. Veio do defeito do Painel financeiro (barra do mês abria o total de todos os tempos).
+
 ## 2026-12-17 (pedido do dono: o rosa volta)
 - `tpklog-ui-visual` item 25: 6ª cor do operador, **rosa** `#FF5CA8` (texto escuro), sub-cor amora `#5A1048` no claro e `#FFB3D6` no escuro. O vinho continua. Seletor com 6 bolinhas; conferir 6 cores × 2 modos.
 
@@ -79,6 +82,7 @@
 ## 2026-11-23 (aprendizado validado no TPKLOG · v3620)
 - `tpklog-padrao-base`: 1º aprendizado validado — prazo em toda chamada de rede em uma peça só (front) + prazo por fetch no backend, com o prazo do cliente sempre maior que o do servidor nas operações fiscais; teste que varre o backend. Item 1 da avaliação de 23/11, aprovado pelo dono e publicado.
 - Avaliação completa das skills contra o TPKLOG real (arquivo:linha, 4 classificações) feita no projeto; as skills instaladas lá foram adaptadas à stack (JS puro + Firebase).
+
 ## 2026-11-23 (reel @matheusgomes DgBXEBeMEu7, transcrito)
 - Nova skill `tpklog-autopilot`: comando `/autopilot` com fluxo padronizado de 10 etapas; merge na main com aprovação por padrão.
 - `tpklog-harness-ia` aponta para o `/autopilot`.
