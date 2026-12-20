@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 (reel @logistica.code DhLHnwLDrFI, Torre de Controle de armazém)
+- `tpklog-ui-visual` item 31: na Torre e no Telão, curva do dia "previsto × realizado" das entregas (previsto pelo ritmo medido, nunca meta digitada) e cartão "Em risco" que abre só a lista. O resto do reel (Modo TV, claro/escuro, cores, KPIs) o TPKLOG já tem; a barra de WMS não se aplica.
+
 ## 2026-12-19 (reel @funcional_empresarial DhGoXLkTBDC, crédito presumido do autônomo)
 - Nova skill `tpklog-credito-presumido-tac`: Portaria Conjunta MF/CGIBS 16/2026 fixou para 2027 CBS 4,48 % e IBS 0,054 % de crédito presumido no frete pago a TAC pessoa física não contribuinte ou MEI. Fase 1 só mede (donos por enquadramento, frete pago em 2026, crédito simulado) e leva 6 perguntas ao contador; fase 2 cria o enquadramento no cadastro de proprietário, a função única da fórmula, colunas custo bruto/crédito/líquido no acerto e o relatório mensal ao contador. Sem prova (enquadramento, documento, baixa no extrato) não há crédito.
 
