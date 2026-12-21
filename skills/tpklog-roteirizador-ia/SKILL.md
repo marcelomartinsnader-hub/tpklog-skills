@@ -165,6 +165,38 @@ E o custo saiu R$ 600 nas três rotas, que são diferentes.
 
 Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região respeitada, opções novas após "não gostei", sem opção repetida, custo explicado); caso Sebastião/Ervália/Divinésia (1.900 kg × 1.500 kg → sugere tirar Divinésia 400 kg e juntar com outra cidade num carro de 650 kg); carga volumosa com kg sobrando não vai para carro pequeno quando a cubagem existe, e gera aviso (não bloqueio) quando falta; sugestão de motorista por rota cita o histórico e o nº de viagens; toda opção dentro da capacidade; nenhuma NF some.
 
+## Depois de montado: carregar na ordem e rever o dia (reel @vhega.tecnologia DhNPRC1sO0A, 21/12/2026)
+
+O reel é propaganda de um TMS concorrente (Vhega). De 6 recursos, 3 o TPKLOG já tem (montar carga com o Pedroca, carro ao vivo na Torre, canhoto com foto). Sobram três peças, nesta ordem. Cada uma é uma versão.
+
+### A. Ordem de carregamento de verdade no embarque (defeito medido, vem primeiro)
+
+- **Onde:** `public/app.js`, `snapshotCargaDaRota` (~44280, v4121). `ordem = Number(inv.cargoOrder) || 0` usa o **número da OC do fornecedor** como se fosse a parada. O comentário promete "última entrega carrega primeiro" (LIFO) e a tela da estação diz "na ordem de carregamento", mas a ordem que sai é a do número da OC.
+- **Medido (só leitura, 21/12):** conferências de 16/12 em diante: 94. Dá para comparar 21 (39 têm uma cidade só; 34 têm cidade sem `deliverySeq`). Em **15 das 21** a ordem das cidades é diferente da ordem das paradas. Ex.: 16/12, a estação mostra UBA, TOCANTINS, PIAU, GUIDOVAL, RODEIRO; pelas paradas seria GUIDOVAL, RODEIRO, UBA, TOCANTINS, PIAU.
+- **Conserto:** a fonte é `invoice.deliverySeq` (a mesma ordem da rota, do mapa e do celular do motorista). Nunca `deliveryOrder` (regra 16) nem `cargoOrder`.
+- **Sem `deliverySeq`** a tela diz "sem ordem de entrega: gere o mapa da rota" e lista sem prometer ordem. Não inventa (regra 10).
+- **Foto velha:** a ordem mora no snapshot. Se a rota for reordenada depois, a conferência ainda não fechada precisa ser refeita; a fechada é prova e não muda.
+- **Cuidado:** `ordem` é lida também em `confCidadesDoFornecedor` (~45175) e `confDestinosParaBipe` (~45466). Conferir as três telas. Não mudar quantidade, bipe nem progresso.
+- **Teste:** rota com 3 cidades e OCs em ordem contrária à das paradas → sai a última parada primeiro; NF sem `deliverySeq` → aviso; quantidades idênticas antes e depois.
+
+### B. Filme da rota (planejado × feito)
+
+- **Hoje:** `tpk_driver_locations` guarda só a **última** posição de cada motorista. O caminho do dia se perde. Não dá para reconstruir o passado: só vale do dia em que ligar.
+- **O que gravar:** no servidor, quando a posição nova é aceita, acrescentar o ponto (hora, lat, lng, precisão) ao rastro do dia, um documento por motorista e dia. O celular já manda ao andar e a cada 5 min parado; não muda nada nele. Guardar no máximo um ponto por minuto ou a cada 200 m.
+- **Tela:** na rota já encerrada, mapa com o planejado (`percurso-da-rota.js`, que já segue as ruas), o caminho do GPS e as baixas com hora; barra de tempo para arrastar. Trecho sem ponto aparece como "sem sinal", nunca como linha reta (o navegador do celular só manda com o app aberto).
+- **Serve para:** km contestado no acerto, prova de tentativa na reentrega, parada longa.
+- **Antes de ligar (decisão do dono):** por quantos dias guardar (sugestão: 90) e avisar os motoristas por escrito que o trajeto fica gravado durante a rota. Gravar só entre a saída e o fim da rota.
+
+### C. Pergunta que vira relatório
+
+- O Pedroca já responde com ferramentas de leitura (`pedroca-analista.js`). Falta devolver **tabela** com os dados da ferramenta, trocar para gráfico e **salvar a pergunta** com nome e período ("Clientes que mais recusaram, últimos 90 dias").
+- Salvar a **consulta** (ferramenta + parâmetros), nunca o texto da resposta: abrir de novo recalcula. Os números vêm do código, pela mesma régua do Painel.
+- Primeiras três perguntas: entregas atrasadas por semana, clientes que mais recusam e o motivo, entregas por motorista. Usar `consultas-tpk.js` (ver `tpklog-agentes-ia`), sem criar outra régua.
+
+### Fora por enquanto: baú em 3D
+
+Precisa de comprimento, largura e altura de cada produto e do baú. O TPKLOG não tem essas medidas: só limite de alta cubagem por produto. Sem elas o desenho seria inventado. A peça A entrega a parte útil (o que entra primeiro) sem 3D.
+
 ## Fases
 
 0. Raio-X do código + inventário do que o app já tem (só leitura). 0b. Remover as duas tentativas antigas (inventário primeiro, canal de teste, ok do dono). 1a. Conferência de alinhamento (carros × rotas × corredores × NFs). 1. Cadastros com ID único + registro de montagens e ajustes. 2. Botão "Sugerir carros" com diretrizes por formulário (sem IA). 3. Diretrizes por texto livre (Claude preenche o formulário). 4. Voz. 5. Aprendizado com aprovação. 6. Ordem de entrega dentro do carro (precisa geocodificar clientes).
