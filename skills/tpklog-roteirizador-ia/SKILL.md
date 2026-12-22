@@ -165,6 +165,34 @@ E o custo saiu R$ 600 nas três rotas, que são diferentes.
 
 Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região respeitada, opções novas após "não gostei", sem opção repetida, custo explicado); caso Sebastião/Ervália/Divinésia (1.900 kg × 1.500 kg → sugere tirar Divinésia 400 kg e juntar com outra cidade num carro de 650 kg); carga volumosa com kg sobrando não vai para carro pequeno quando a cubagem existe, e gera aviso (não bloqueio) quando falta; sugestão de motorista por rota cita o histórico e o nº de viagens; toda opção dentro da capacidade; nenhuma NF some.
 
+## Depois de montado: carregar na ordem e rever o dia (reel @vhega.tecnologia DhNPRC1sO0A, 21/12/2026)
+
+O reel é propaganda de um TMS concorrente (Vhega). De 6 recursos, 3 o TPKLOG já tem (montar carga com o Pedroca, carro ao vivo na Torre, canhoto com foto). Sobram três peças, nesta ordem. Cada uma é uma versão.
+
+### A. Ordem de carregamento no embarque: FEITA (v4127, 22/12/2026, PR 111 do tpklog-app)
+
+- **Eram dois defeitos:** a doca usava o número da OC do fornecedor como parada (15 de 21 conferências fora de ordem), e a ordem do Google ficava só na memória e quase nunca chegava à nuvem.
+- **Regra que fica:** a ordem calculada tem um gravador só, `gravarOrdemDaRota`. Ela sobe com a rota a que pertence (`deliverySeqRota`) e a hora (`deliverySeqAt`). Para ler, usar `ordemDaNfNaRota(inv, routeId)`: 0 é "não sei". Nunca `cargoOrder` nem `deliveryOrder` (regra 16).
+- **Teste:** `testes/embarque-carrega-na-ordem-das-entregas.test.mjs`. Relatório: `docs/relatorios/2026-12-22-ordem-de-carregamento-do-embarque.md`.
+
+### B. Filme da rota (planejado × feito)
+
+- **Hoje:** `tpk_driver_locations` guarda só a **última** posição de cada motorista. O caminho do dia se perde. Não dá para reconstruir o passado: só vale do dia em que ligar.
+- **O que gravar:** no servidor, quando a posição nova é aceita, acrescentar o ponto (hora, lat, lng, precisão) ao rastro do dia, um documento por motorista e dia. O celular já manda ao andar e a cada 5 min parado; não muda nada nele. Guardar no máximo um ponto por minuto ou a cada 200 m.
+- **Tela:** na rota já encerrada, mapa com o planejado (`percurso-da-rota.js`, que já segue as ruas), o caminho do GPS e as baixas com hora; barra de tempo para arrastar. Trecho sem ponto aparece como "sem sinal", nunca como linha reta (o navegador do celular só manda com o app aberto).
+- **Serve para:** km contestado no acerto, prova de tentativa na reentrega, parada longa.
+- **Antes de ligar (decisão do dono):** por quantos dias guardar (sugestão: 90) e avisar os motoristas por escrito que o trajeto fica gravado durante a rota. Gravar só entre a saída e o fim da rota.
+
+### C. Pergunta que vira relatório
+
+- O Pedroca já responde com ferramentas de leitura (`pedroca-analista.js`). Falta devolver **tabela** com os dados da ferramenta, trocar para gráfico e **salvar a pergunta** com nome e período ("Clientes que mais recusaram, últimos 90 dias").
+- Salvar a **consulta** (ferramenta + parâmetros), nunca o texto da resposta: abrir de novo recalcula. Os números vêm do código, pela mesma régua do Painel.
+- Primeiras três perguntas: entregas atrasadas por semana, clientes que mais recusam e o motivo, entregas por motorista. Usar `consultas-tpk.js` (ver `tpklog-agentes-ia`), sem criar outra régua.
+
+### Fora por enquanto: baú em 3D
+
+Precisa de comprimento, largura e altura de cada produto e do baú. O TPKLOG não tem essas medidas: só limite de alta cubagem por produto. Sem elas o desenho seria inventado. A peça A entrega a parte útil (o que entra primeiro) sem 3D.
+
 ## Fases
 
 0. Raio-X do código + inventário do que o app já tem (só leitura). 0b. Remover as duas tentativas antigas (inventário primeiro, canal de teste, ok do dono). 1a. Conferência de alinhamento (carros × rotas × corredores × NFs). 1. Cadastros com ID único + registro de montagens e ajustes. 2. Botão "Sugerir carros" com diretrizes por formulário (sem IA). 3. Diretrizes por texto livre (Claude preenche o formulário). 4. Voz. 5. Aprendizado com aprovação. 6. Ordem de entrega dentro do carro (precisa geocodificar clientes).
