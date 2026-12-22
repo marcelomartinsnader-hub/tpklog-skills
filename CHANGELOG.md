@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 (ordem do embarque no ar)
+- `tpklog-roteirizador-ia`: item A marcado como feito na v4127, com a regra que fica para quem mexer na ordem das paradas.
+
 ## 2026-12-21 (reel @vhega.tecnologia DhNPRC1sO0A, TMS concorrente)
 - `tpklog-roteirizador-ia`: seção "Depois de montado". A: a ordem de carregamento do embarque usa o número da OC no lugar da parada (`snapshotCargaDaRota`; 15 de 21 conferências comparáveis com ordem errada), trocar por `deliverySeq`. B: filme da rota, guardando o caminho do GPS do dia. C: pergunta ao Pedroca que vira tabela, gráfico e relatório salvo. Baú em 3D fora, faltam medidas de produto e de baú.
 

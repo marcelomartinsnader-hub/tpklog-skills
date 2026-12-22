@@ -169,15 +169,11 @@ Testes obrigatórios do Pedroca: essa conversa exata (contexto mantido, região 
 
 O reel é propaganda de um TMS concorrente (Vhega). De 6 recursos, 3 o TPKLOG já tem (montar carga com o Pedroca, carro ao vivo na Torre, canhoto com foto). Sobram três peças, nesta ordem. Cada uma é uma versão.
 
-### A. Ordem de carregamento de verdade no embarque (defeito medido, vem primeiro)
+### A. Ordem de carregamento no embarque: FEITA (v4127, 22/12/2026, PR 111 do tpklog-app)
 
-- **Onde:** `public/app.js`, `snapshotCargaDaRota` (~44280, v4121). `ordem = Number(inv.cargoOrder) || 0` usa o **número da OC do fornecedor** como se fosse a parada. O comentário promete "última entrega carrega primeiro" (LIFO) e a tela da estação diz "na ordem de carregamento", mas a ordem que sai é a do número da OC.
-- **Medido (só leitura, 21/12):** conferências de 16/12 em diante: 94. Dá para comparar 21 (39 têm uma cidade só; 34 têm cidade sem `deliverySeq`). Em **15 das 21** a ordem das cidades é diferente da ordem das paradas. Ex.: 16/12, a estação mostra UBA, TOCANTINS, PIAU, GUIDOVAL, RODEIRO; pelas paradas seria GUIDOVAL, RODEIRO, UBA, TOCANTINS, PIAU.
-- **Conserto:** a fonte é `invoice.deliverySeq` (a mesma ordem da rota, do mapa e do celular do motorista). Nunca `deliveryOrder` (regra 16) nem `cargoOrder`.
-- **Sem `deliverySeq`** a tela diz "sem ordem de entrega: gere o mapa da rota" e lista sem prometer ordem. Não inventa (regra 10).
-- **Foto velha:** a ordem mora no snapshot. Se a rota for reordenada depois, a conferência ainda não fechada precisa ser refeita; a fechada é prova e não muda.
-- **Cuidado:** `ordem` é lida também em `confCidadesDoFornecedor` (~45175) e `confDestinosParaBipe` (~45466). Conferir as três telas. Não mudar quantidade, bipe nem progresso.
-- **Teste:** rota com 3 cidades e OCs em ordem contrária à das paradas → sai a última parada primeiro; NF sem `deliverySeq` → aviso; quantidades idênticas antes e depois.
+- **Eram dois defeitos:** a doca usava o número da OC do fornecedor como parada (15 de 21 conferências fora de ordem), e a ordem do Google ficava só na memória e quase nunca chegava à nuvem.
+- **Regra que fica:** a ordem calculada tem um gravador só, `gravarOrdemDaRota`. Ela sobe com a rota a que pertence (`deliverySeqRota`) e a hora (`deliverySeqAt`). Para ler, usar `ordemDaNfNaRota(inv, routeId)`: 0 é "não sei". Nunca `cargoOrder` nem `deliveryOrder` (regra 16).
+- **Teste:** `testes/embarque-carrega-na-ordem-das-entregas.test.mjs`. Relatório: `docs/relatorios/2026-12-22-ordem-de-carregamento-do-embarque.md`.
 
 ### B. Filme da rota (planejado × feito)
 
