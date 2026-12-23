@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (perfil @storytellingcomdados inteiro, 38 posts)
+- `tpklog-ui-visual` item 34, gráfico que diz o que importa: título com a conclusão montada dos números, chave de quem pesa mais com a linha "Outros", distância até a meta e faixa do normal, cor só no destaque, nome na ponta da linha. Achado na v4134: as barras do ERP mostram só os 6 maiores e não avisam que há mais.
+
 ## 2026-12-23 (reel @igao.ia DhRMM2XuT9v, 20 plugins do Google)
 - `tpklog-kit-ia`: nenhum plugin instalado. Entra só o roteiro de 7 perguntas para conferir `firestore.rules` e `storage.rules`, adaptado da skill oficial do Firebase.
 
