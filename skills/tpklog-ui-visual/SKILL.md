@@ -124,6 +124,24 @@ O reel pega um painel financeiro gerado por IA (fundo azul neon, faixa "Bem-vind
 
 **Como conferir o item 32 (por tela, antes de mandar print ao dono):** (1) lista dos respiros medidos, todos múltiplos de `--passo` e iguais por papel; (2) lista dos números da tela com o lugar de cada um, nenhum repetido; (3) as ações do topo com o rótulo/`title` mostrando o recorte, conferido trocando o filtro (o texto muda junto); (4) busca por `text-shadow`, `box-shadow` com cor e hexadecimal solto no CSS da tela, zero fora dos tokens e do herói.
 
+## Item 33: cinco sinais de "tela feita por IA" (reel @_produteco DhQVRMnuuFu, 23/12/2026)
+
+O reel mostra 5 sinais que entregam um site feito por IA e o conserto de cada um. A legenda aponta a lista "LLM UI smells" (via Simon Willison, 07/12/2026), que acrescenta outros. Números medidos no código da v4134 (22/12); são contagens do código, não do que está visível numa tela só.
+
+| # | Sinal | No TPKLOG | Veredito |
+|---|---|---|---|
+| 33a | **Status de mentira** (bolinha "ao vivo" sem sistema por trás; mostrar só status que existe) | O ao vivo existe, e a faixa do topo já é honesta (`seloTelaEstado`: 🟢 ao vivo, 🟡 sem ligação desde, 🔴 desatualizada). Mas a **Torre** (`#torreVivo`, index.html ~1711) tem "Ao vivo" fixo com ponto pulsando, e a hora ao lado (`#tnHora`, app.js ~62449) é a do **redesenho da tela**, não a do último dado: a cada 25 s a tela lê o GPS e redesenha **mesmo quando a leitura falha** (`.then(redesenha, redesenha)`, ~62464), então a hora anda sem dado novo. A **Busca** (`.bn-vivo`, `.bn-tag` e `.v63-vivo`, app.js ~173894) também tem o rótulo fixo, embora a hora venha do servidor. | **Pertinente, primeiro.** Os rótulos leem `seloTelaEstado()`; sem ligação, param de dizer "Ao vivo" e mostram desde quando. A hora é sempre a do dado. Regra 10. |
+| 33b | **Tudo igual** (três cartões com o mesmo peso) | Um KPI herói por tela, já aprovado (27c e régua de 21/12). | Já coberto |
+| 33c | **Roxo em tudo**, sem motivo | O violeta é uma das 6 cores que o operador escolhe (item 25); 60-30-10 no item 23. | Já coberto |
+| 33d | **Emoji no lugar de ícone** (muda de desenho em cada aparelho) | O menu já usa SVG de linha (v1240). O resto não: **705 de 2.671 botões** e **160 de 587 títulos** têm emoji colorido no código. | **Pertinente, por aba.** Um conjunto só de ícones SVG de linha (o do menu), `currentColor`. Sai do título; no botão, só fica ícone que ajuda a achar a ação. |
+| 33e | **Número inventado** ("+10.000 clientes felizes") | Não procurado em todas as telas. A regra existe (10 e 23 do CLAUDE.md). Vale para página de venda e apresentação: número real com fonte, ou nenhum. | Já é regra |
+| 33f | **Conversa de programador na tela** (da lista citada, não do reel) | Há avisos que ainda falam em "Supabase", que nem existe mais (app.js ~25485 e ~25580), e textos com "cache", "JSON" e "HTTP 500". | **Pertinente, pequeno.** Trocar pela frase que diz o que a pessoa faz; o detalhe vai para o console. Regra 31. |
+
+**Não aplicar:** a lista também critica fundo creme com letra serifada e degradê. O acabamento V63 usa isso e foi aprovado pelo dono; a aprovação vale mais.
+**Emoji que fica:** mensagens do WhatsApp e as bolinhas 🟢🟡🔴 dentro de `<option>` de status, onde o navegador não aceita SVG. Símbolos simples (✕ ✓) não entram na conta.
+
+**Como conferir o item 33:** (a) abrir Torre e Busca, cortar a internet do navegador e esperar o selo do topo mudar: os rótulos mudam junto e a hora para no último dado; (d) contar emoji em botões e títulos da aba antes e depois; (f) procurar `Supabase`, `cache`, `JSON` e `HTTP` dentro de `showToast`, `setSyncStatus` e `uiAlert`.
+
 ## Acabamento V63: efeitos, 6 cores, sub-cor e movimento (APROVADO pelo dono em 16/12/2026)
 
 Origem: reel @falandocomdaniel Dg2k2MLJYRy (violeta, 60-30-10) + reel @code.xr Dgj0ZD8tVR9 (V63) revisto rodando a 30 quadros/s em câmera lenta. Protótipo aprovado: `referencias/acabamento-v63/prototipo-movimento-e-cores.html` (abrir no Chrome, clicar no menu, nos filtros e nas cores) e vídeo `prototipo-movimento-v3.mp4`. **O que o dono quer são os efeitos, não uma cor nova:** "não se apegue à cor, se apegue aos efeitos", "mudar de patamar". Cor chapada e barra listrada foram reprovadas ("desenho 2D de 1970").
@@ -185,6 +203,6 @@ Medido no TPKLOG (código do GitHub, v3994, 18/12): **48 valores diferentes de `
 
 ## Saída esperada
 
-1. Tabela com os itens (1 a 30, incluindo 2b) classificados (arquivo:linha quando "Já feito").
+1. Tabela com os itens (1 a 33, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 (reel @_produteco DhQVRMnuuFu, "5 sinais de IA")
+- `tpklog-ui-visual`: item 33. Pertinentes: 33a "Ao vivo" da Torre e da Busca ligado ao estado real da conexão; 33d ícone de linha no lugar de emoji, aba por aba (705 de 2.671 botões e 160 de 587 títulos na v4134); 33f avisos sem termo de programador. Hierarquia e cor já estavam cobertas; número inventado já é regra.
+
 ## 2026-12-20 (reel @jorgedaweb DhG-U0sSdcj, painel "que a IA fez")
 - `tpklog-ui-visual`: item 32, checklist de revisão de tela antes do print ao dono. Novo: 32b um número, um lugar por tela (sai a fileira de KPI que repete o herói; a saudação com pendências clicáveis do item 10 fica); 32c ações principais no topo e todo botão que gera algo diz o recorte antes do clique ("Gerar relatório · Novembro/26"). Viram conferência do que já existia: 32a espaços iguais (item 30f) e 32d sem neon, cor só por token (itens 23 e 27e). Fora: menu em cima no lugar da sidebar, degradê laranja como regra, logos de cartão.
 
