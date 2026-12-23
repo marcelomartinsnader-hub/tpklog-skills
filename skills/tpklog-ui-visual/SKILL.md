@@ -1,6 +1,6 @@
 ---
 name: tpklog-ui-visual
-description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam), acabamento V63 aprovado (6 cores com sub-cor, fundo desfocado, cartões de vidro, degradê, letra Geist, pílula que desliza, números caça-níquel), proporção calculada (raio e espaço saem da altura). Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
+description: Padrão visual dos painéis web do TPKLOG (gestor/operação) inspirado em dashboards modernos - KPIs, kanban de cargas por etapa, cards de status, sidebar com badges, tokens e grid bento, detalhe em modal, documento com carimbo de status, tema branco + vinho (tokens claro/escuro, card herói, números que contam), acabamento V63 aprovado (6 cores com sub-cor, fundo desfocado, cartões de vidro, degradê, letra Geist, pílula que desliza, números caça-níquel), proporção calculada (raio e espaço saem da altura), gráfico que diz a conclusão no título e destaca só o que importa. Use ao criar ou redesenhar painéis, listas de cargas/viagens, telas de fatura/CT-e/comprovante. Não usar para o app do motorista sem adaptar às regras da tpklog-ux-motion.
 ---
 
 # TPKLOG: padrão visual de painéis
@@ -164,6 +164,29 @@ Medido no TPKLOG (código do GitHub, v3994, 18/12): **48 valores diferentes de `
 - No navegador, num botão com ícone: medir no DevTools a distância do ícone até o topo, base e borda; as três iguais (±0,5 px).
 - Print em 200% dos botões pílula com ícone na frente, atrás e sem ícone, lado a lado com o antes.
 - App do motorista e PDA: mesma conta com `--h-toque`; nenhum alvo de toque menor que 48 px.
+
+## Item 34: gráfico que diz o que importa (perfil @storytellingcomdados inteiro, 23/12/2026)
+
+Origem: 38 posts do perfil (de 03/11 a 21/12/2026), a partir do reel DgPyETMCLRK (gráfico do Pix). O autor repete um método só: **o gráfico certo mostra o dado; o gráfico bom mostra o que importa nele.** Vale para todo gráfico novo ou redesenhado do TPKLOG, na tela e no papel. O desenho (curva, degradê, leitura ao passar o mouse) continua o do padrão aprovado em `public/desempenho-graf.js`; este item trata do **conteúdo** do gráfico.
+
+| # | Regra | No TPKLOG (medido na v4134) | Veredito |
+|---|---|---|---|
+| 34a | **O título diz a conclusão, o subtítulo diz o que é medido** | Hoje os títulos só nomeiam ("Frete transportado × faturado por mês", "Lucro por dia"). A frase pronta já existe em `resInsightRegiao`/`resInsightFornecedor`, mas embaixo do gráfico. Mesma ideia, em cima. A frase é **montada por função a partir dos mesmos números do desenho** (regra 18), nunca digitada; mês aberto se compara até o mesmo dia; sem dado, volta o título neutro (regra 10). Palavras simples: o dono reprovou "Nós causamos 37%...". | Pertinente, 1º |
+| 34b | **Quem pesa mais: chave com o total** | `dashSvgBarrasH` (ERP: "De onde vem a receita", "Maiores despesas", "Pra onde vai o dinheiro") corta em `slice(0, 6)` e **não avisa que há mais**. Fazer: os que somam a maior parte na cor forte, chave "3 fornecedores = X% do total", e a última linha "Outros N: R$". A soma das linhas tem de bater com o total. | Pertinente, 2º |
+| 34c | **Pintar a distância até a meta e a faixa do normal** | `graficoMesesHTML` aceita `meta`, mas só traça a linha; falta escrever quanto falta. Em `DesempenhoGraf.linha`, a média é tracejada: trocar por uma **faixa do normal** atrás da linha, e só o trecho fora dela ganha cor e a frase "2 semanas fora do normal". A faixa vem do histórico medido, com a conta escrita na tela; com pouco histórico não há faixa. | Pertinente, 3º |
+| 34d | **Cor só no que o título fala** | O resto fica no tom claro da sub-cor (item 26), o destaque na sub-cor cheia. Vermelho do autor **não** entra: aqui vermelho é só problema. | Pertinente, junto do 34a |
+| 34e | **Nome na ponta da linha, sem legenda longe** | Trocar a legenda separada da aba Desempenho e o "■" do ERP pelo nome junto do dado. Com barras lado a lado de 3 séries a legenda fica. | Pertinente |
+| 34f | **Comparando dois momentos, use linhas inclinadas** | Margem ou frete por fornecedor, mês passado → este mês: quem subiu e quem caiu aparece sem conta. Até 8 fornecedores, o resto em "Outros". | Pertinente, só se o dono quiser a visão |
+| 34g | **Mapa mostra onde, barra mostra quanto** | Relatório da área de atendimento: barras das 4 cidades maiores num canto vazio do mapa. | Pertinente, no relatório |
+| 34h | **Não emendar réguas diferentes na mesma linha** | Quando a régua muda, a série recomeça ou a quebra é marcada no gráfico. | Conferência |
+
+**Não adotar:** letra à mão, foto de fundo, ícone em cima da barra, planilha pronta que o autor manda pelo Direct (terceiro), gráfico de pontos espalhados ("linha de corte": o dono já reprovou dispersão). **Não mexer sem pedido:** a rosca "Quem recebeu" e as barras com volume do ERP, que o dono pediu, embora o autor não goste de pizza.
+
+**Exceção:** tela de explorar (tabela, filtro, "Quem é quem") continua mostrando tudo; o destaque é para tela e papel de decidir. O próprio autor separa os dois usos.
+
+**Antes de codar:** protótipo de um gráfico (sugestão: "De onde vem a receita") com número real, aprovado pelo dono.
+
+**Como conferir o item 34:** (1) mudar o filtro e ver a frase do título mudar junto e bater com o número do desenho; (2) mês sem dado e mês aberto: título neutro ou "até o dia N"; (3) em toda lista cortada, linhas + "Outros" = total do cartão; (4) print em cinza: o destaque continua visível sem depender da cor; (5) nenhum vermelho em dado que não é problema.
 
 ## Regras
 
