@@ -136,6 +136,34 @@ Lista do GitHub Trending mensal (10/12/2026). Nomes conferidos no GitHub. Só um
 3. Ignorar o resto do bundle (M365, Okta, VPN, SharePoint, web3, apps iOS/Android de terceiros, HackerOne): não é o nosso ambiente.
 4. Resultado vai junto com o do Strix em `docs/ia/AVALIACAO-SEGURANCA.md`, marcando a origem de cada caso (Strix ou BugHunter/<skill>). Nada corrigido sem aprovação.
 
+## Reel @igao.ia DhRMM2XuT9v (2026-12-23): "20 plugins do Google para o Claude"
+
+Os 20 da lista: EGM, Stitch Skills, Workspace CLI, Agent Skills, Google Skills, Agents CLI, Gemini Skills, Demolab, Firebase, Android, Flutter e Dart, Chrome DevTools, Modern Web, Conductor, Analytics, Google Ads, MCP Toolbox, Cloud Run, Google Maps, Three.js. **Nenhum plugin é instalado.** Só um rende trabalho: a lista de conferência das regras do Firebase, que é texto e já está copiada abaixo.
+
+| Ferramenta | Veredito para o TPKLOG |
+|---|---|
+| Firebase (`firebase/agent-skills`, skill `firebase-security-rules-auditor`) | **Usar a lista de conferência**, sem instalar. Ver roteiro abaixo |
+| Chrome DevTools (`ChromeDevTools/chrome-devtools-mcp`) | Já listado. Se um dia pilotar: `--no-performance-crux` e desligar as estatísticas de uso, porque ele manda endereços e dados de uso ao Google |
+| EGM (`google/elephant-goldfish-model`) | **Só a ideia, que já temos** (revisor sem o contexto da conversa: `tpklog-harness-ia`). Abre vários agentes e gasta mais limite |
+| Modern Web (`GoogleChrome/modern-web-guidance`) | **Descartar.** Obriga a baixar e rodar pacote da internet antes de toda mudança de tela |
+| Google Maps (`googlemaps/platform-ai`) | **Não instalar.** Serve de consulta no dia de trocar o `DirectionsService` antigo, ainda usado no `app.js` (o servidor já usa a Routes API). O Google não marcou data de desligamento e promete 12 meses de aviso |
+| Agent Skills (`addyosmani/agent-skills`) | Já avaliado: só copiar ideias. O autor é ex-diretor do Google; o repositório é dele |
+| Stitch, Workspace CLI, Cloud Run, Google Skills e os demais | **Descartar.** React ou outra stack, já coberto pelos conectores e pelo robô Publicar, ou sem uso no app |
+
+### Roteiro: conferir `firestore.rules` e `storage.rules` (a cada coleção nova ou mudança de regra)
+
+Só leitura. Para cada `allow`, responder:
+
+1. **Quem é "logado"?** Motorista, ajudante e estação compartilhada também têm login. `signedIn()` sozinho libera todos eles. Coleção do escritório exige o papel (`role`).
+2. **De qual empresa?** Sem comparar `empresaId`, uma empresa lê e grava a outra. Bloqueia a venda do sistema a uma segunda transportadora.
+3. **O documento decide permissão?** Se o servidor lê dele um papel, categoria ou status, a gravação direta permite a pessoa se promover. Esse tipo só se grava pelo servidor.
+4. **O `update` permite o que o `create` proíbe?** Trocar papel, dono ou empresa depois de criado.
+5. **`hasOnly()` limita o campo, não a pessoa.** Precisa também conferir quem está gravando.
+6. **Tem trava de tipo e tamanho?**
+7. **Regra repetida não fecha.** No Firestore basta UMA regra liberar; um `if false` em outro `match` do mesmo caminho não vale nada.
+
+Achado vai para o dono com arquivo:linha, o que a pessoa conseguiria fazer e a correção. Conserto: teste no emulador provando que motorista não grava e escritório grava, nunca teste de invasão em produção.
+
 ## Descartados do reel @inema.tds (não avaliar sem pedido do usuário)
 
 - `togg53192-cmd/jailbreaks`: textos para burlar travas de segurança de IAs. **Não usar**: risco ético, jurídico e de segurança, nada a ver com o TPKLOG.

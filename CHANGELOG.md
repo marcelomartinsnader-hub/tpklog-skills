@@ -3,6 +3,9 @@
 ## 2026-12-23 (perfil @storytellingcomdados inteiro, 38 posts)
 - `tpklog-ui-visual` item 34, gráfico que diz o que importa: título com a conclusão montada dos números, chave de quem pesa mais com a linha "Outros", distância até a meta e faixa do normal, cor só no destaque, nome na ponta da linha. Achado na v4134: as barras do ERP mostram só os 6 maiores e não avisam que há mais.
 
+## 2026-12-23 (reel @igao.ia DhRMM2XuT9v, 20 plugins do Google)
+- `tpklog-kit-ia`: nenhum plugin instalado. Entra só o roteiro de 7 perguntas para conferir `firestore.rules` e `storage.rules`, adaptado da skill oficial do Firebase.
+
 ## 2026-12-22 (propaganda @wksistemas DdrIez4ApbA, ERP WK Radar)
 - Nova skill `tpklog-hiperautomacao`: método para estudar um concorrente só por fonte aberta e a fila de 5 automações do financeiro conferida contra o código. O TPKLOG já faz extrato do Sicoob, baixa dos dois lados e nota virando conta; falta cobrar vencidos, extrato da Caixa, pagamento preparado com PIN, perguntas do financeiro no WhatsApp e aviso de exceção. Fora: boleto, montador de fluxos, bloqueio automático de cliente.
 
