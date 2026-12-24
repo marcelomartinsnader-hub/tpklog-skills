@@ -14,16 +14,16 @@ Origem: dois reels sobre performance de apps feitos com IA, consolidados e adapt
 
 ✍️ à mão, conferido em 24/12/2026. Stack: JavaScript puro sem build, Firebase Hosting, Cloud Functions v2 e Firestore em `southamerica-east1`. As caixas da Fase 1 são o método; o resultado é este. Antes de abrir versão, reconferir só a linha que vai mexer.
 
-**Já resolvido, não propor de novo (16):** debounce, chamada duplicada, paginação, CDN, fila, Brotli/gzip, prazo em toda rede, tela na hora com três estados, lazy loading, pedidos em paralelo, índices, servidor na região do banco, virtualização da planilha, só os campos necessários, cache pelo service worker, várias instâncias.
+**Já resolvido, não propor de novo (17):** medição de abertura e memória por aparelho, debounce, chamada duplicada, paginação, CDN, fila, Brotli/gzip, prazo em toda rede, tela na hora com três estados, lazy loading, pedidos em paralelo, índices, servidor na região do banco, virtualização da planilha, só os campos necessários, cache pelo service worker, várias instâncias.
 
 **Não vale aqui (6):** WebP (o Safari do iPhone não gera WebP pelo canvas e o canhoto original é prova), Redis, streaming da IA (WhatsApp recebe inteiro, proposta do Pedroca é conferida antes), OpenTelemetry, render no servidor, pool de conexões (Firestore).
 
 **Fila, em ordem:**
 1. `app.js` tem 15,9 MB (3,5 MB em Brotli) e 5,9 MB são comentários. Conserto = tpklog-app PR 215 (publica cópia sem comentários; `public/` segue comentado). Medido com CPU 4x e 1,6 Mb/s até a tela de login: 27 a 29 s → 17,5 s; 5,2 → 3,3 MB. Repete a cada versão, porque o service worker troca o cache inteiro. *Conferir:* repetir o A/B.
-2. Trabalho à toa ao vivo: `aplicarDeltasInvoices` recria `state.invoices` a cada notícia e derruba os índices guardados; a escuta de `routes` chama `renderRoutes()` com outra aba aberta. *Conferir:* gravar 60 s no Performance do Chrome, aba parada, durante 3 baixas, antes e depois.
-3. O `index.html` injeta 9 bibliotecas para o escritório na abertura (0,63 MB na rede, 2,6 MB de código). Trocar por `loadScriptOnce` na hora do uso, com prazo e aviso. Cuidado: quem usa `XLSX`, `pdfjsLib`, `ZXing` ou `Tesseract` direto precisa esperar a carga. *Conferir:* primeira exportação, leitura de PDF e câmera com cache limpo.
-4. `InterVariable.woff2` 352 KB → 176 KB só com latim e símbolos (`pyftsubset`). *Conferir:* acentos, setas, R$ e ícones de texto na tela e no PDF.
-5. Tempo de abertura por perfil junto do retrato de memória que já vai ao servidor (`memoriaRetratoParaOServidor`), sem nada na tela do operador (regra 31).
+2. Trabalho à toa ao vivo: feito no tpklog-app PR 281. A notícia de NF mantém o índice da Busca (`cbIndexAcompanharLista`; 5,4 s → 0,03 s com 43 mil NFs e CPU 4x) e a de rota só desenha Rotas com a aba aberta (`rotasNoticiaDeFora`; 0,42 s → 0,02 s). Cuidados: a aba Viagens depende de `buildRouteAgg()`; campo novo no `cbIndexMontador` que a notícia mude precisa derrubar o índice. *Conferir:* gravar 60 s no Performance do Chrome num PC do escritório, durante 3 baixas.
+3. Bibliotecas do escritório: no PR 281 elas vêm depois do evento `load`, não na hora do uso. São uns 60 pontos que as usam direto, vários sem espera, e trocar todos seria risco sem ganho na abertura. *Conferir:* primeira exportação e leitura de PDF com cache limpo.
+4. `InterVariable.woff2` 352 → 207 KB no PR 281 (o corte de 176 KB perdia ✓ ⚠ ★ ⏎). O comando está em `public/tokens.css`. *Conferir:* todo caractere do código que existia na letra original continua nela.
+5. Tempo de abertura por perfil: já existe desde novembro (`boot=` e `desde_entrar=` em `memoriaRetratoParaOServidor`). Não refazer; falta só ler os números.
 6. Sem pressa: esqueleto nas telas que só dizem "Carregando"; avisos do bot do motorista que consultam rota por rota.
 
 ## Regras de trabalho

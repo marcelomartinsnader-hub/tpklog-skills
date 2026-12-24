@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-24 (reel @castilho.ia DhTP82rMCHx, 31 dicas de velocidade)
-- `tpklog-performance` v3: seção "Estado medido no TPKLOG". Das 31 dicas, 16 já resolvidas, 6 não valem e 9 a completar, em fila com medida e forma de conferir. Primeiro da fila: PR 215 do tpklog-app.
+- `tpklog-performance` v3: seção "Estado medido no TPKLOG". Das 31 dicas, 17 já resolvidas, 6 não valem e 8 a completar, em fila com medida e forma de conferir. Consertos nos PRs 215 e 281 do tpklog-app.
 
 ## 2026-12-23 (reel @igao.ia DhRMM2XuT9v, 20 plugins do Google)
 - `tpklog-kit-ia`: nenhum plugin instalado. Entra só o roteiro de 7 perguntas para conferir `firestore.rules` e `storage.rules`, adaptado da skill oficial do Firebase.
