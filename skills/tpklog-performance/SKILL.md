@@ -7,7 +7,24 @@ description: Auditoria e otimização de performance do TPKLOG em 5 camadas (tel
 
 Origem: dois reels sobre performance de apps feitos com IA, consolidados e adaptados a um sistema de logística/transporte (rastreamento, cargas, coletas e entregas, CT-e/MDF-e/NF-e, integrações com transportadoras, mapas e roteirização, app/tela do motorista em campo).
 - v1: @andreias.ai, "22 pedidos de performance por camada".
+- v3 (24/12/2026): @castilho.ia DhTP82rMCHx, as mesmas 31 dicas, agora conferidas uma a uma no código (seção "Estado medido"). Não reauditar do zero.
 - v2: @patrickndf, "31 melhorias de performance" (acrescentou virtualização de listas, só as colunas necessárias, pool de conexões, re-renders, cache de estáticos, balanceamento, fontes, monitoramento de usuários reais e teste em celular/rede lenta, além da ideia de **conferir cada item**).
+
+## Estado medido no TPKLOG (24/12/2026, v4146)
+
+✍️ à mão, conferido em 24/12/2026. Stack: JavaScript puro sem build, Firebase Hosting, Cloud Functions v2 e Firestore em `southamerica-east1`. As caixas da Fase 1 são o método; o resultado é este. Antes de abrir versão, reconferir só a linha que vai mexer.
+
+**Já resolvido, não propor de novo (16):** debounce, chamada duplicada, paginação, CDN, fila, Brotli/gzip, prazo em toda rede, tela na hora com três estados, lazy loading, pedidos em paralelo, índices, servidor na região do banco, virtualização da planilha, só os campos necessários, cache pelo service worker, várias instâncias.
+
+**Não vale aqui (6):** WebP (o Safari do iPhone não gera WebP pelo canvas e o canhoto original é prova), Redis, streaming da IA (WhatsApp recebe inteiro, proposta do Pedroca é conferida antes), OpenTelemetry, render no servidor, pool de conexões (Firestore).
+
+**Fila, em ordem:**
+1. `app.js` tem 15,9 MB (3,5 MB em Brotli) e 5,9 MB são comentários. Conserto = tpklog-app PR 215 (publica cópia sem comentários; `public/` segue comentado). Medido com CPU 4x e 1,6 Mb/s até a tela de login: 27 a 29 s → 17,5 s; 5,2 → 3,3 MB. Repete a cada versão, porque o service worker troca o cache inteiro. *Conferir:* repetir o A/B.
+2. Trabalho à toa ao vivo: `aplicarDeltasInvoices` recria `state.invoices` a cada notícia e derruba os índices guardados; a escuta de `routes` chama `renderRoutes()` com outra aba aberta. *Conferir:* gravar 60 s no Performance do Chrome, aba parada, durante 3 baixas, antes e depois.
+3. O `index.html` injeta 9 bibliotecas para o escritório na abertura (0,63 MB na rede, 2,6 MB de código). Trocar por `loadScriptOnce` na hora do uso, com prazo e aviso. Cuidado: quem usa `XLSX`, `pdfjsLib`, `ZXing` ou `Tesseract` direto precisa esperar a carga. *Conferir:* primeira exportação, leitura de PDF e câmera com cache limpo.
+4. `InterVariable.woff2` 352 KB → 176 KB só com latim e símbolos (`pyftsubset`). *Conferir:* acentos, setas, R$ e ícones de texto na tela e no PDF.
+5. Tempo de abertura por perfil junto do retrato de memória que já vai ao servidor (`memoriaRetratoParaOServidor`), sem nada na tela do operador (regra 31).
+6. Sem pressa: esqueleto nas telas que só dizem "Carregando"; avisos do bot do motorista que consultam rota por rota.
 
 ## Regras de trabalho
 
