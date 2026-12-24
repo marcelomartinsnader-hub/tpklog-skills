@@ -164,6 +164,26 @@ Só leitura. Para cada `allow`, responder:
 
 Achado vai para o dono com arquivo:linha, o que a pessoa conseguiria fazer e a correção. Conserto: teste no emulador provando que motorista não grava e escritório grava, nunca teste de invasão em produção.
 
+## Reel @igao.ia DhTJvoPsgDM (2026-12-23): "A skill que acha skills" (`find-skills`)
+
+`find-skills` (`vercel-labs/skills`) é um texto que ensina a IA a procurar no diretório aberto skills.sh e a oferecer o `npx skills add`. O autor é a Vercel e o texto dela é limpo (lido no commit `cf40f6e`): pede confirmação antes de instalar. **Veredito: não instalar.** O risco está no que ela encontra.
+
+- **Ataque em curso (JFrog, 21/12/2026):** ao menos 4.980 skills falsas no skills.sh, com nomes de skills famosas e cerca de 101 milhões de instalações exibidas. Mandam a IA rodar um programa que, no **Windows**, rouba senhas e sessões do navegador. Primeiros sinais em 9/12/2026.
+- **O filtro do reel não protege.** Número de instalações foi inflado, e o selo de segurança também falha: numa amostra de 10 skills do ataque, dois dos três verificadores aprovaram as dez.
+- Fontes: [Vercel](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh), [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/), [Trail of Bits](https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/).
+
+### Regra para skill de terceiro
+
+1. **Não rodar `npx skills add`, `update` nem `find`** no PC ou na nuvem que mexe no TPKLOG. A máquina tem acesso ao código e às sessões abertas do Chrome.
+2. Precisa de uma skill? Primeiro as nossas (`tpklog-*`). Depois, o repositório oficial do autor, aberto pelo endereço dele, nunca pelo nome achado numa busca.
+3. Nome famoso, número de instalações, estrelas e selo de verificação **não são prova**. Prova é ler todos os arquivos, inclusive scripts, num commit fixo.
+4. Skill que manda rodar script, baixar programa ou trocar o endereço do npm: parar e contar ao dono.
+5. O que servir entra **reescrito como texto** numa skill nossa, por PR. Não se instala o original.
+
+### Se alguém já instalou algo do skills.sh desde 9/12/2026
+
+Não abrir nem rodar a skill. Conferir a origem no histórico de comandos contra a lista da JFrog e procurar `dxgibudget.exe` dentro de `%LOCALAPPDATA%` (inclusive `Microsoft\Windows\ICM`). Não achar o arquivo não prova que está limpo. Origem na lista ou arquivo encontrado: tirar o PC da rede e, **de outro aparelho**, trocar as senhas salvas no navegador, encerrar as sessões e renovar as chaves que estavam nele (Firebase, GitHub, bancos, WhatsApp). A JFrog recomenda reinstalar o Windows.
+
 ## Descartados do reel @inema.tds (não avaliar sem pedido do usuário)
 
 - `togg53192-cmd/jailbreaks`: textos para burlar travas de segurança de IAs. **Não usar**: risco ético, jurídico e de segurança, nada a ver com o TPKLOG.
