@@ -204,9 +204,9 @@ O reel lista 11 sinais de tela feita por IA. Placar medido no main v4157:
 | Pontinhos separando tudo | usado em muitas linhas | Em tela nova, dar destaque ao dado que importa em vez de enfileirar com ponto |
 | Botão sem a ação; badge "Novo" fixo; bolinhas piscando | casos isolados ou ausentes | Conferir na revisão da tela |
 
-**33a. Ícones.** Em botão, menu, título e rótulo, usar ícone de linha em SVG no padrão do menu (`viewBox="0 0 24 24"`, `stroke="currentColor"`, sem preenchimento, traço 1,8, 16 px), um arquivo só de ícones reaproveitado em todas as telas, sem biblioteca externa. O ícone acompanha o texto, nunca o substitui. **Não trocar** emoji que vai em mensagem de WhatsApp, e-mail em texto puro ou `<option>` (não aceitam SVG), nem os de comentário de código. Antes de trocar, procurar teste ou código que compara o texto do botão com o emoji dentro.
+**33a. Ícones.** O emoji continua escrito no código; quem desenha o ícone de linha é um pedaço da fonte "Inter" declarado com `unicode-range` em `public/tokens.css` (`public/fonts/tpk-icones.woff2`, desenhos Lucide/ISC, gerado por `scripts/gerar-fonte-de-icones.py`). Testes, `textContent` e mensagens não mudam. Emoji novo na interface: acrescentar no mapa do script e gerar de novo. Ficam coloridos, porque a cor avisa: 🔴🟢🟡 ⚠ ✅ ❌ ⛔ 🚨 🚫 🛑. Caixa de mensagem mostra o emoji como o cliente recebe.
 
-**Situação (27/12):** o dono pediu para ver o antes e depois (tela Faturas). Codar no app só com o ok dele.
+**Situação (27/12):** aprovado pelo dono no antes e depois; PR no tpklog-app, publica depois dos consertos do dia.
 
 **Como conferir:** print antes e depois em claro e escuro; a altura dos botões não muda; a suíte passa.
 
