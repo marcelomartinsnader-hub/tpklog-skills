@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27 (reel @spheris.lab DhbV-uOzXJn, 11 indícios de sistema feito por IA)
+- `tpklog-ui-visual`: item 33, ícones de linha no lugar de emoji (33a) e placar dos 11 indícios. O dono pediu o antes e depois da tela Faturas; codar no app espera o ok. Conflitam com o aprovado e ficam como estão: fonte Inter e botão em degradê.
+
 ## 2026-12-23 (reel @igao.ia DhRMM2XuT9v, 20 plugins do Google)
 - `tpklog-kit-ia`: nenhum plugin instalado. Entra só o roteiro de 7 perguntas para conferir `firestore.rules` e `storage.rules`, adaptado da skill oficial do Firebase.
 
