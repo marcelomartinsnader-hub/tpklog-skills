@@ -188,3 +188,25 @@ Medido no TPKLOG (código do GitHub, v3994, 18/12): **48 valores diferentes de `
 1. Tabela com os itens (1 a 30, incluindo 2b) classificados (arquivo:linha quando "Já feito").
 2. Para os "Pertinente": tela alvo, esforço P/M/G e um esboço (HTML/CSS) só da tela piloto (itens 2b + 10 + 2 + 1; 11 e 12 se couberem) para aprovação.
 3. Não alterar código do app sem aprovação; aprovados entram no `PLANO-SKILLS.md`.
+
+## Item 33: ícones no lugar de emoji e revisão dos "11 indícios" (reel @spheris.lab DhbV-uOzXJn, 27/12/2026)
+
+O reel lista 11 sinais de tela feita por IA. Placar medido no main v4157:
+
+| Indício | TPKLOG | Veredito |
+|---|---|---|
+| Emoji no lugar de ícone | cerca de 640 botões com emoji em `index.html` + `app.js` | Pertinente, ver 33a |
+| Caixas cinzas enquanto carrega / conteúdo que pula | nenhum skeleton | Pertinente, já é o item 13 |
+| Textos explicativos | cerca de 90 textos longos no `index.html` | Pertinente em tela nova ou redesenhada: título basta, explicação só onde a pessoa age |
+| Login só com senha | segundo fator pronto em `functions/segundo-fator.js`, desligado por padrão | Decisão do dono, não ligar sozinho |
+| Fonte genérica; botão em degradê | Inter e degradê aprovados pelo dono | Conflita, manter |
+| Saudação | a do TPKLOG traz as pendências clicáveis (item 10) | Manter |
+| Pontinhos separando tudo | usado em muitas linhas | Em tela nova, dar destaque ao dado que importa em vez de enfileirar com ponto |
+| Botão sem a ação; badge "Novo" fixo; bolinhas piscando | casos isolados ou ausentes | Conferir na revisão da tela |
+
+**33a. Ícones.** Em botão, menu, título e rótulo, usar ícone de linha em SVG no padrão do menu (`viewBox="0 0 24 24"`, `stroke="currentColor"`, sem preenchimento, traço 1,8, 16 px), um arquivo só de ícones reaproveitado em todas as telas, sem biblioteca externa. O ícone acompanha o texto, nunca o substitui. **Não trocar** emoji que vai em mensagem de WhatsApp, e-mail em texto puro ou `<option>` (não aceitam SVG), nem os de comentário de código. Antes de trocar, procurar teste ou código que compara o texto do botão com o emoji dentro.
+
+**Situação (27/12):** o dono pediu para ver o antes e depois (tela Faturas). Codar no app só com o ok dele.
+
+**Como conferir:** print antes e depois em claro e escuro; a altura dos botões não muda; a suíte passa.
+
