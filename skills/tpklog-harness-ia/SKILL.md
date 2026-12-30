@@ -36,6 +36,17 @@ O agente precisa saber **por onde começar** sem ler o projeto inteiro.
 - **Mudou comportamento, comando, schema ou configuração → atualiza o documento dono no mesmo PR.**
 - Acordos a incluir no AGENTS.md: ler código e instruções antes de agir; separar fato, suposição, decisão e evidência; definir critério de aceite e comando de verificação **antes** de implementar; correção de bug com reprodução e teste de regressão quando viável; menor mudança completa (sem abstração para necessidade não pedida); um bloqueio para só o que depende dele.
 
+### 2b. CLAUDE.md grande: dividir por pasta com `.claude/rules/`
+
+Medido em 30/12/2026 no `tpklog-app` (commit 0b8a0aa): `CLAUDE.md` com 506 linhas e ~39 mil caracteres. A documentação do Claude Code pede menos de 200 linhas por arquivo, porque arquivo longo gasta contexto em toda sessão e é menos obedecido (https://code.claude.com/docs/en/memory).
+
+Só com o ok do dono:
+- No `CLAUDE.md` fica o que vale para qualquer tarefa (dono não é programador, nunca perder dado, publicação, fonte da verdade).
+- O que só vale para uma parte vai para `.claude/rules/<assunto>.md`, com `paths:` no cabeçalho (ex.: `functions/**` para regras de servidor, `public/**` para tela). A regra só carrega quando o Claude lê ou edita um arquivo que casa.
+- Atenção: mudança feita por script de shell (`sed -i`, como às vezes no `app.js`) não carrega a regra por pasta. Regra que protege dado fica no `CLAUDE.md` ou em regra sem `paths`.
+- Antes e depois: a mesma lista de regras numeradas tem de existir, nenhuma some. Testes citados nas regras continuam citados.
+- No mesmo passo, tirar contradição: a seção de publicação ainda exige o "pode publicar", e o combinado desde 21/12 é publicação automática quando a suíte passa. Instruções que se contradizem fazem o Claude escolher uma ao acaso.
+
 ## Fase 3: Portões de qualidade (ESLint ou equivalente da stack)
 
 - **Teto de 350 linhas por arquivo** como referência (regra `max-lines` ou equivalente). Meça quantos arquivos passam; regra nova em código legado entra como **warn com contagem e plano de redução**; sem violações, entra como **error**.
