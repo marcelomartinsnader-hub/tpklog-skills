@@ -82,6 +82,16 @@ Implemente os itens aprovados, um por vez:
 4. Meça o depois e registre no `PLANO.md`.
 5. Commit.
 
+### Prova de que ficou mais rápido e continua igual (quando mexer em cálculo)
+
+Vale para função que monta número, lista, relatório ou arquivo. Ideia tirada do reel @herykrogues Dhi_2YbP1dv (ferramenta Fast Anything, 30/12/2026):
+- **Primeiro a igualdade:** rodar a versão velha e a nova com a mesma entrada real (cópia de dados, só leitura) e comparar a saída. Uma diferença reprova, por mais rápida que seja.
+- **Depois o tempo:** medir várias vezes (11 é um bom número), alternando velha e nova, e usar o valor do meio. Uma medição só não prova nada.
+- **E a memória:** anotar se a nova gasta mais, porque os PCs de 8 GB sentem.
+- **Nunca repetir comando que grava:** medição em laço não pode chamar Function nem script que escreve no banco.
+
+**Não instalar o Fast Anything** (avaliado em 30/12/2026): o que pesa no app está no navegador e na leitura do banco, que ele não mede sozinho, e ele reexecuta o comando várias vezes com as permissões de quem rodou.
+
 Migrações de índice: gere a migration no padrão do projeto; avise se a tabela é grande (pode travar escrita) e sugira criação concorrente quando o banco suportar.
 
 ## Fase 4 — Verificação e relatório
