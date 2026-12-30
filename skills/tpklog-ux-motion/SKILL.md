@@ -80,6 +80,22 @@ Os dois reels ensinam a **pedir o efeito pelo nome** ao Claude Code. Abaixo, o v
 
 Como conferir a Parte 4: gravar a tela (Performance do Chrome) abrindo o menu do botão direito e o combo de motorista: o menu aparece no primeiro quadro após o clique; 30 cliques seguidos em Salvar/OK sem nenhum perdido; `grep` por `transition` em `.dropdown`, `.menu`, `.ctx` e combos não acha duração acima de 0; com "reduzir movimento" ligado, nada anima.
 
+## Parte 5: 9 regras de "parecer rápido" (reel @zeusporai DhihqnaAEdB, 30/12/2026)
+
+O reel muda a **sensação**, não a velocidade real (a própria legenda avisa). Conferido no código do app (main `2b964de`, v4184).
+
+| Regra | No TPKLOG | O que fazer |
+|---|---|---|
+| **Postel** (aceita de qualquer jeito) | já coberto na Parte 1; **falta em campo de dinheiro** | Todo campo de reais leva a classe `campo-dinheiro` (normaliza `150.50` para `150,50`). Sem ela, o leitor que apaga o ponto grava 100 vezes mais. Achado: `#cpoDinValor` e `data-tg-valor`/`data-tg-teto`. Conferir: digitar `150.50` e ver R$ 150,50. |
+| **Ilusão do trabalho** (mostrar o que está fazendo) | usar só com passo real | Mostrar etapas que de fato acontecem ("lendo 240 NFs", "emitindo 3 de 8"). Nunca passo inventado nem atraso de enfeite (regra 10). |
+| **Validação na hora** | conferir por formulário | Avisar no próprio campo ao sair dele, não só ao salvar. Não apagar o que a pessoa digitou. |
+| **Revelar aos poucos** | já coberto (item 29 da `tpklog-ui-visual`) | Mostrar o essencial e abrir o resto no clique. |
+| **Tela esqueleto** | já existe (`esqueletoTabelaHtml`, planilha, Busca) | Reaproveitar a peça, sem criar outra. Esqueleto não pode ficar para sempre. |
+| **Interface otimista** | **só com três estados** (regra 27) | No aparelho, confirmado, não subiu. Nunca "salvo" antes da nuvem; dinheiro e fiscal nunca são otimistas. |
+| **0,1 segundo** | já existe (`button:active`) | Botão responde ao toque e não aceita clique repetido enquanto grava. |
+| **Efeito do padrão** (opção já marcada) | **com limite** (regra 6) | Pode em data de hoje e último filtro. Não pré-marcar baixa, cobrança, emissão, exclusão nem forma de pagamento. |
+| **Espera com prazo** | prazo de rede já existe (v3620, com teste) | Contagem regressiva só quando o prazo é verdadeiro. Sem previsão conhecida, mostrar quanto já foi feito. |
+
 ## Regras obrigatórias
 
 - Respeitar `prefers-reduced-motion` (web) e a configuração de reduzir movimento do sistema (iOS/Android). Com ela ativa, trocar animações por mudanças instantâneas ou fade curto.
