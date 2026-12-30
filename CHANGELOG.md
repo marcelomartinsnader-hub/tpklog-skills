@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 (reel @zeusporai DhihqnaAEdB, 9 regras para o app parecer rápido)
+- `tpklog-ux-motion` Parte 5: as 9 regras conferidas no app. A maioria já existe ou só vale com as regras 6, 10 e 27. Achado: campo de dinheiro sem a máscara lê `150.50` como 15.050.
+
 ## 2026-12-30 (reel @douglasbonanza.digital DhiY5hQRHiC, "iceberg do Claude Code", 30 termos)
 - `tpklog-harness-ia` 2b: dividir o `CLAUDE.md` do app (506 linhas) por pasta com `.claude/rules/` e tirar a regra antiga de publicação. Os outros termos já são usados, já foram avaliados ou não se aplicam. A "biblioteca de skills" por direct não foi pedida (regra de skill de terceiro).
 
