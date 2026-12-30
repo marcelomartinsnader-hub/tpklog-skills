@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 (reel @herykrogues Dhi_2YbP1dv, Fast Anything)
+- `tpklog-performance` Fase 3: prova de que ficou mais rápido e continua igual (saída idêntica, várias medições, memória). A ferramenta não entra.
+
 ## 2026-12-30 (reel @zeusporai DhihqnaAEdB, 9 regras para o app parecer rápido)
 - `tpklog-ux-motion` Parte 5: as 9 regras conferidas no app. A maioria já existe ou só vale com as regras 6, 10 e 27. Achado: campo de dinheiro sem a máscara lê `150.50` como 15.050.
 
