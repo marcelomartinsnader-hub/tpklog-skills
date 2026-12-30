@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30 (reel @douglasbonanza.digital DhiY5hQRHiC, "iceberg do Claude Code", 30 termos)
+- `tpklog-harness-ia` 2b: dividir o `CLAUDE.md` do app (506 linhas) por pasta com `.claude/rules/` e tirar a regra antiga de publicação. Os outros termos já são usados, já foram avaliados ou não se aplicam. A "biblioteca de skills" por direct não foi pedida (regra de skill de terceiro).
+
 ## 2026-12-28 (reel @alexandrebroggio DhbKZsDBMr_, MCP do WhatsApp Business)
 - `tpklog-kit-ia`: o MCP oficial da Meta não entra no app nem no Claude Code do TPKLOG; se o dono conectar no Claude dele, só consulta. Lista do que nunca usar (webhook, número, modelos, envio).
 
