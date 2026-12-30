@@ -15,6 +15,9 @@
 ## 2026-12-27 (reel @spheris.lab DhbV-uOzXJn, 11 indícios de sistema feito por IA)
 - `tpklog-ui-visual`: item 33, ícones de linha no lugar de emoji (33a) e placar dos 11 indícios. O dono aprovou o antes e depois; aplicado no app pela fonte de ícones (sem mexer nos textos). Conflitam com o aprovado e ficam como estão: fonte Inter e botão em degradê.
 
+## 2026-12-24 (reel @igao.ia DhTJvoPsgDM, find-skills)
+- `tpklog-kit-ia`: `find-skills` não é instalada. Entra a regra para skill de terceiro (nada pelo skills.sh, que está sob ataque desde dezembro/2026) e o que fazer se algo de lá já foi instalado.
+
 ## 2026-12-23 (reel @igao.ia DhRMM2XuT9v, 20 plugins do Google)
 - `tpklog-kit-ia`: nenhum plugin instalado. Entra só o roteiro de 7 perguntas para conferir `firestore.rules` e `storage.rules`, adaptado da skill oficial do Firebase.
 
