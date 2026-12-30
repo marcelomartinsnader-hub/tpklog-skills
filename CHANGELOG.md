@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-30 (reel @herykrogues Dhi_2YbP1dv, Fast Anything)
+- `tpklog-performance` Fase 3: prova de que ficou mais rápido e continua igual (saída idêntica, várias medições, memória). A ferramenta não entra.
+
+## 2026-12-30 (reel @zeusporai DhihqnaAEdB, 9 regras para o app parecer rápido)
+- `tpklog-ux-motion` Parte 5: as 9 regras conferidas no app. A maioria já existe ou só vale com as regras 6, 10 e 27. Achado: campo de dinheiro sem a máscara lê `150.50` como 15.050.
+
+## 2026-12-30 (reel @douglasbonanza.digital DhiY5hQRHiC, "iceberg do Claude Code", 30 termos)
+- `tpklog-harness-ia` 2b: dividir o `CLAUDE.md` do app (506 linhas) por pasta com `.claude/rules/` e tirar a regra antiga de publicação. Os outros termos já são usados, já foram avaliados ou não se aplicam. A "biblioteca de skills" por direct não foi pedida (regra de skill de terceiro).
+
+## 2026-12-28 (reel @alexandrebroggio DhbKZsDBMr_, MCP do WhatsApp Business)
+- `tpklog-kit-ia`: o MCP oficial da Meta não entra no app nem no Claude Code do TPKLOG; se o dono conectar no Claude dele, só consulta. Lista do que nunca usar (webhook, número, modelos, envio).
+
+## 2026-12-27 (reel @spheris.lab DhbV-uOzXJn, 11 indícios de sistema feito por IA)
+- `tpklog-ui-visual`: item 33, ícones de linha no lugar de emoji (33a) e placar dos 11 indícios. O dono aprovou o antes e depois; aplicado no app pela fonte de ícones (sem mexer nos textos). Conflitam com o aprovado e ficam como estão: fonte Inter e botão em degradê.
+
 ## 2026-12-24 (reel @igao.ia DhTJvoPsgDM, find-skills)
 - `tpklog-kit-ia`: `find-skills` não é instalada. Entra a regra para skill de terceiro (nada pelo skills.sh, que está sob ataque desde dezembro/2026) e o que fazer se algo de lá já foi instalado.
 

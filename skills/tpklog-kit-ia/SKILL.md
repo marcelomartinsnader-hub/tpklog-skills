@@ -184,6 +184,20 @@ Achado vai para o dono com arquivo:linha, o que a pessoa conseguiria fazer e a c
 
 Não abrir nem rodar a skill. Conferir a origem no histórico de comandos contra a lista da JFrog e procurar `dxgibudget.exe` dentro de `%LOCALAPPDATA%` (inclusive `Microsoft\Windows\ICM`). Não achar o arquivo não prova que está limpo. Origem na lista ou arquivo encontrado: tirar o PC da rede e, **de outro aparelho**, trocar as senhas salvas no navegador, encerrar as sessões e renovar as chaves que estavam nele (Firebase, GitHub, bancos, WhatsApp). A JFrog recomenda reinstalar o Windows.
 
+## Reel @alexandrebroggio DhbKZsDBMr_ (2026-12-28): MCP oficial do WhatsApp Business
+
+É da Meta (`https://mcp.facebook.com/whatsapp_business_tools`, OAuth, beta, liberação gradual). Gerencia contas, números, modelos, webhooks e envia mensagens. **Não lê conversas e não entra no app**: a Nai já usa a API oficial pelo servidor. Documentação lida em 28/12 (atualizada em 11/12): https://developers.facebook.com/documentation/mcp/whatsapp-business-tools-mcp
+
+**Veredito: não instalar no Claude Code que mexe no TPKLOG.** Se o dono quiser conectar no Claude dele, é só para consultar (`list_templates`, `get_template`, `phone_numbers`: ver se modelo foi aprovado ou mudou de categoria).
+
+A conexão age com os poderes do dono na Meta. Nunca usar:
+
+1. `whatsapp_biz_configure_webhooks` / `subscribe_webhook`: trocar o endereço de retorno **para a Nai** (as mensagens deixam de chegar no servidor).
+2. `add_phone_number`, `send_verification_code`, `verify_phone_number`, `register_phone_number`: mexem no número do bot, que atende escritório e clientes.
+3. `create_template`, `update_template`, `delete_template`: modelo só vai à Meta depois de o dono ver o texto, e pelo código (`scripts/enviar-modelos-whatsapp.mjs`).
+4. `send_message`: sai por fora do TPKLOG, sem registro em Conversas do bot. Aviso e cobrança saem pelo app.
+5. `configure_payments`, `system_user_token`: dinheiro e chave permanente; só o dono, direto na Meta.
+
 ## Descartados do reel @inema.tds (não avaliar sem pedido do usuário)
 
 - `togg53192-cmd/jailbreaks`: textos para burlar travas de segurança de IAs. **Não usar**: risco ético, jurídico e de segurança, nada a ver com o TPKLOG.
